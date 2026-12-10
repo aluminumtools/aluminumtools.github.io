@@ -1,0 +1,481 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aluminum Screen Helper</title>
+<style>
+:root{
+  --bg:#0d1015;
+  --panel:#171c24;
+  --panel2:#202733;
+  --line:rgba(210,225,245,.12);
+  --text:#edf3fa;
+  --muted:#8997a9;
+  --accent:#a9e3ff;
+  --accent2:#72c8f2;
+  --ink:#07111a;
+  --green:#80e2ad;
+  --red:#ff9b91;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:15px;
+  overflow:auto;
+  background:
+    radial-gradient(ellipse at 10% 0%,#253341 0%,transparent 45%),
+    var(--bg);
+  color:var(--text);
+  font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+button{
+  font:inherit;
+  color:inherit;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel2);
+  cursor:pointer;
+  transition:background .18s,border-color .18s,transform .18s,opacity .18s;
+}
+button:hover:not(:disabled){
+  border-color:#a9e3ff80;
+  background:#293746;
+  transform:translateY(-1px);
+}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.38;cursor:not-allowed}
+.primary{
+  background:linear-gradient(135deg,#c4edff,#85d4fa);
+  border:0;
+  color:var(--ink);
+  font-weight:800;
+  box-shadow:0 4px 18px #75cafa20;
+}
+.primary:hover:not(:disabled){background:#d5f2ff}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:3px 1px 8px;
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  display:grid;
+  place-items:center;
+  width:34px;height:34px;
+  border-radius:11px;
+  color:#d8f3ff;
+  background:linear-gradient(145deg,#354c5c,#1c2834);
+  border:1px solid #b8e9ff30;
+  font-size:19px;
+  font-weight:900;
+  box-shadow:inset 0 1px #ffffff18;
+}
+.brand-name{font-size:15px;font-weight:850;letter-spacing:.4px}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:1px}
+.connection{
+  display:flex;align-items:center;gap:7px;
+  padding:6px 9px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  color:var(--muted);
+  font-size:10px;
+  background:#ffffff04;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#707987}
+.dot.on{background:var(--green);box-shadow:0 0 9px #80e2ad80}
+.section-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:800;letter-spacing:.35px;
+  margin-bottom:8px;
+}
+.step{
+  display:grid;place-items:center;
+  width:20px;height:20px;
+  border-radius:7px;
+  color:var(--accent);
+  background:#a9e3ff15;
+  font-size:11px;
+}
+.card{
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:linear-gradient(145deg,#1b222c,#151a22);
+  box-shadow:0 7px 24px #00000016,inset 0 1px #ffffff05;
+}
+.row{display:flex;gap:8px}
+.row button{flex:1;min-width:0}
+.instructions{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.55;
+  margin-top:9px;
+}
+.stage{
+  min-height:100px;
+  max-height:38vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:
+    radial-gradient(circle at center,#1c2732,#090c11 75%);
+}
+.stage[hidden]{display:none}
+.videoWrap{
+  position:relative;
+  max-width:100%;
+  max-height:100%;
+  line-height:0;
+}
+.stage video{
+  display:block;
+  max-width:100%;
+  max-height:38vh;
+  width:auto;height:auto;
+  object-fit:contain;
+}
+.selectLayer{
+  position:absolute;inset:0;
+  display:none;
+  cursor:crosshair;
+  touch-action:none;
+}
+.selectLayer.active{display:block}
+.selection{
+  position:absolute;
+  border:2px solid var(--accent);
+  border-radius:4px;
+  background:#a9e3ff20;
+  box-shadow:0 0 0 9999px #0009,0 0 16px #a9e3ff55;
+  pointer-events:none;
+  display:none;
+}
+.cropBox{
+  display:flex;align-items:center;gap:9px;
+  margin-top:9px;padding:8px;
+  border:1px solid #a9e3ff35;
+  border-radius:12px;
+  background:#a9e3ff09;
+}
+.cropBox[hidden]{display:none}
+.cropBox img{
+  width:76px;height:58px;
+  object-fit:contain;
+  background:#080b10;
+  border-radius:8px;
+}
+.cropBox span{font-size:10px;color:var(--muted);flex:1}
+.cropBox button{padding:7px 9px;font-size:11px}
+#ans{
+  min-height:105px;
+  max-height:260px;
+  overflow:auto;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#10151c;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  line-height:1.65;
+}
+#ans.hint{color:var(--muted)}
+#ans.err{color:var(--red);border-color:#ff9b9140}
+.foot{
+  display:flex;gap:8px;align-items:center;
+  color:var(--muted);font-size:10px;
+}
+.foot span{flex:1}
+.foot button{padding:6px 10px;font-size:10px}
+.small{
+  color:#718094;
+  font-size:10px;
+  text-align:center;
+  padding:2px 0 3px;
+}
+@media(max-height:550px){
+  body{gap:8px;padding:10px}
+  .stage{max-height:30vh}
+  .stage video{max-height:30vh}
+  #ans{min-height:75px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <div class="brand-name">ALUMINUM</div>
+      <div class="brand-sub">SCREEN ASSISTANT</div>
+    </div>
+  </div>
+  <div class="connection">
+    <span class="dot" id="dot"></span>
+    <span id="st">Connecting…</span>
+  </div>
+</header>
+
+<section class="card">
+  <div class="section-title">
+    <span class="step">1</span>
+    Share your screen
+  </div>
+  <div class="row">
+    <button id="share" type="button" class="primary">Share screen</button>
+    <button id="select" type="button" disabled>Select question</button>
+  </div>
+  <div class="instructions" id="instructions">
+    Share the tab, window, or screen containing your question. You can then select just the question you want Aluminum AI to solve.
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-title">
+    <span class="step">2</span>
+    Select the question
+  </div>
+  <div class="stage" id="stage" hidden>
+    <div class="videoWrap" id="videoWrap">
+      <video id="vid" muted playsinline></video>
+      <div class="selectLayer" id="layer">
+        <div class="selection" id="selection"></div>
+      </div>
+    </div>
+  </div>
+  <div class="cropBox" id="cropBox" hidden>
+    <img id="cropPreview" alt="Selected question preview">
+    <span>Question area selected. You can select it again if needed.</span>
+    <button id="clearCrop" type="button">Clear</button>
+  </div>
+  <div class="instructions">
+    Click Select question, then drag a box around the problem in the screen preview.
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-title">
+    <span class="step">3</span>
+    Get your answer
+  </div>
+  <div class="row">
+    <button id="answer" class="primary" type="button" disabled>✦ Answer question</button>
+    <button id="stop" type="button" hidden>Stop sharing</button>
+  </div>
+  <div style="height:10px"></div>
+  <div id="ans" class="hint" aria-live="polite">
+    Your answer will appear here. Select a question above to get started.
+  </div>
+  <div class="foot" style="margin-top:9px">
+    <span id="meta">Aluminum AI · Step-by-step help</span>
+    <button id="copy" type="button" hidden>Copy answer</button>
+  </div>
+</section>
+
+<div class="small">
+  Your screen is not continuously analyzed. Only the selected area is sent when you press Answer question.
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const channel=new BroadcastChannel("aluminum-ai");
+const ans=$("ans"),video=$("vid"),layer=$("layer"),selection=$("selection");
+
+let stream=null,cropData=null,selecting=false,drag=null,shown="";
+
+function setStatus(t,ok=false){
+  $("st").textContent=t;
+  $("dot").classList.toggle("on",ok);
+}
+
+function stopShare(){
+  stream?.getTracks().forEach(t=>t.stop());
+  stream=null;
+  video.srcObject=null;
+  $("stage").hidden=true;
+  $("share").textContent="Share screen";
+  $("select").disabled=true;
+  layer.classList.remove("active");
+  selecting=false;
+  $("stop").hidden=true;
+  setStatus("Screen sharing stopped",false);
+}
+
+$("share").addEventListener("click",async()=>{
+  if(stream){stopShare();return}
+  try{
+    stream=await navigator.mediaDevices.getDisplayMedia({
+      video:{frameRate:15},
+      audio:false,
+      selfBrowserSurface:"exclude"
+    });
+    video.srcObject=stream;
+    await video.play();
+    $("stage").hidden=false;
+    $("share").textContent="Sharing…";
+    $("stop").hidden=false;
+    $("select").disabled=false;
+    stream.getVideoTracks()[0].addEventListener("ended",stopShare);
+    setStatus("Screen is being shared",true);
+    $("instructions").textContent="Your screen is shared. Click Select question and drag around the problem in the preview.";
+    ans.className="hint";
+    ans.textContent="Screen shared. Select the question you want Aluminum AI to answer.";
+  }catch(e){
+    stopShare();
+    ans.className="err";
+    ans.textContent=e.name==="NotAllowedError"
+      ?"Screen sharing was cancelled or blocked."
+      :"Couldn't share the screen: "+e.message;
+  }
+});
+
+$("stop").addEventListener("click",stopShare);
+
+$("select").addEventListener("click",()=>{
+  if(!stream)return;
+  selecting=true;
+  layer.classList.add("active");
+  selection.style.display="none";
+  $("select").textContent="Drag around the question…";
+  ans.className="hint";
+  ans.textContent="Drag a rectangle around one question. Release to confirm your selection.";
+});
+
+function point(e){
+  const r=video.getBoundingClientRect();
+  return{
+    x:Math.max(0,Math.min(r.width,e.clientX-r.left)),
+    y:Math.max(0,Math.min(r.height,e.clientY-r.top)),
+    r
+  };
+}
+
+layer.addEventListener("pointerdown",e=>{
+  if(!selecting)return;
+  e.preventDefault();
+  const p=point(e);
+  drag={x:p.x,y:p.y,r:p.r};
+  selection.style.left=p.x+"px";
+  selection.style.top=p.y+"px";
+  selection.style.width="0";
+  selection.style.height="0";
+  selection.style.display="block";
+  layer.setPointerCapture(e.pointerId);
+});
+
+layer.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  const p=point(e);
+  selection.style.left=Math.min(drag.x,p.x)+"px";
+  selection.style.top=Math.min(drag.y,p.y)+"px";
+  selection.style.width=Math.abs(p.x-drag.x)+"px";
+  selection.style.height=Math.abs(p.y-drag.y)+"px";
+});
+
+layer.addEventListener("pointerup",e=>{
+  if(!drag)return;
+  const p=point(e);
+  const left=Math.min(drag.x,p.x);
+  const top=Math.min(drag.y,p.y);
+  const width=Math.abs(p.x-drag.x);
+  const height=Math.abs(p.y-drag.y);
+  const r=video.getBoundingClientRect();
+  drag=null;
+  selecting=false;
+  layer.classList.remove("active");
+  $("select").textContent="Select question";
+
+  if(width<24||height<18){
+    selection.style.display="none";
+    ans.className="err";
+    ans.textContent="That selection is too small. Try dragging a larger box around the question.";
+    return;
+  }
+
+  try{
+    const sx=video.videoWidth/r.width;
+    const sy=video.videoHeight/r.height;
+    const c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(width*sx));
+    c.height=Math.max(1,Math.round(height*sy));
+    c.getContext("2d").drawImage(
+      video,
+      Math.round(left*sx),
+      Math.round(top*sy),
+      c.width,
+      c.height,
+      0,0,c.width,c.height
+    );
+    cropData=c.toDataURL("image/jpeg",.88);
+    $("cropPreview").src=cropData;
+    $("cropBox").hidden=false;
+    $("answer").disabled=false;
+    ans.className="hint";
+    ans.textContent="Question selected! Press Answer question when you're ready.";
+  }catch(err){
+    ans.className="err";
+    ans.textContent="Couldn't crop that selection. Please try again.";
+  }
+});
+
+$("clearCrop").addEventListener("click",()=>{
+  cropData=null;
+  $("cropBox").hidden=true;
+  $("answer").disabled=true;
+  selection.style.display="none";
+  ans.className="hint";
+  ans.textContent="Select a question from the shared screen.";
+});
+
+$("answer").addEventListener("click",()=>{
+  if(!cropData)return;
+  shown="";
+  ans.className="hint";
+  ans.textContent="Sending your question to Aluminum AI…";
+  $("copy").hidden=true;
+  channel.postMessage({t:"ask",mode:"image",image:cropData});
+  $("answer").disabled=true;
+  setStatus("Question sent",true);
+  ans.textContent="Thinking… Your answer will appear here shortly.";
+});
+
+$("copy").addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(shown);
+    $("copy").textContent="Copied!";
+    setTimeout(()=>$("copy").textContent="Copy answer",1300);
+  }catch{}
+});
+
+channel.onmessage=e=>{
+  const m=e.data||{};
+  if(m.t==="screen-status"){
+    setStatus(m.text,!!m.ok);
+  }
+  if(m.t==="screen-answer"){
+    shown=m.text||"";
+    ans.className="";
+    ans.textContent=shown;
+    $("copy").hidden=!shown;
+    $("answer").disabled=!cropData;
+  }
+};
+
+setStatus("Open the Aluminum AI tab first",false);
+</script>
+</body>
+</html>
