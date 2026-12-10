@@ -66,9 +66,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
       <h1>What can I help you figure out?</h1>
       <p>Ask about math, science, English, history, geography, technology, or anything you're curious about. You can also share your screen and select one question.</p>
       <div class="chips">
-        <button data-prompt="Explain this step by step: ">Explain a topic</button>
-        <button data-prompt="Help me solve this math problem step by step: ">Solve a problem</button>
-        <button data-prompt="Quiz me on: ">Quiz me</button>
+        <button type="button" data-prompt="Explain this step by step: ">Explain a topic</button>
+        <button type="button" data-prompt="Help me solve this math problem step by step: ">Solve a problem</button>
+        <button type="button" data-prompt="Quiz me on: ">Quiz me</button>
       </div>
     </div>
   </main>
@@ -82,6 +82,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </div>
 
 <script>
+(() => {
+"use strict";
+
 const API_URL = "https://aluminumai.nickmoniri50.workers.dev/chat";
 
 const $ = id => document.getElementById(id);
@@ -89,39 +92,45 @@ const log = $("log");
 const input = $("input");
 const statusEl = $("status");
 const sendBtn = $("send");
-const channel = new BroadcastChannel("aluminum-ai");
+const form = $("form");
 
 const history = [];
 let busy = false;
 let activeController = null;
 
-function status(text, error = false) {
-  statusEl.textContent = text;
+let channel = null;
+try {
+  channel = new BroadcastChannel("aluminum-ai");
+} catch (error) {
+  console.warn("Screen helper messaging is unavailable:", error);
+}
+
+function setStatus(message, error = false) {
+  statusEl.textContent = message;
   statusEl.classList.toggle("err", error);
 }
 
-function add(role, text) {
+function addMessage(role, message) {
   $("welcome")?.remove();
 
   const element = document.createElement("div");
   element.className = "msg " + role;
-  element.textContent = text;
+  element.textContent = message;
 
-  log.append(element);
+  log.appendChild(element);
   log.scrollTop = log.scrollHeight;
 
   return element;
 }
 
-// Background-tab-safe: the complete answer is displayed immediately.
-function animateText(element, text) {
-  element.textContent = text;
+function displayAnswer(element, answer) {
+  element.textContent = answer;
   log.scrollTop = log.scrollHeight;
 }
 
 async function askAI(userText, imageData) {
   if (busy) {
-    status("Aluminum AI is already working. Please wait.", true);
+    setStatus("Aluminum AI is already working. Please wait.", true);
     return;
   }
 
@@ -132,58 +141,63 @@ async function askAI(userText, imageData) {
   const question = userText ||
     "Read the selected question in this screenshot. Solve it step by step and explain the reasoning.";
 
-  add("user", userText || "Please solve the selected screenshot question.");
+  addMessage("user", userText || "Please solve the selected screenshot question.");
 
-  const reply = add("bot", "Thinking…");
+  const reply = addMessage("bot", "Thinking…");
 
   const messages = [
     ...history.slice(-10),
-    {role:"user",content:question}
+    { role: "user", content: question }
   ];
 
   activeController = new AbortController();
 
   try {
+    setStatus("Sending your message to Aluminum AI…");
+
     const response = await fetch(API_URL, {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        messages,
-        image:imageData || undefined
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: messages,
+        image: imageData || undefined
       }),
-      signal:activeController.signal
+      signal: activeController.signal
     });
 
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      throw new Error(data.error || `AI service error (${response.status}).`);
+      throw new Error(
+        data.error || "AI service error (" + response.status + ")."
+      );
     }
 
     const answer = data.answer ||
       "I couldn't produce an answer. Please try again.";
 
-    // Send the answer to the popup immediately.
-    // Do not wait for animations in a background tab.
-    if (imageData) {
+    // Send the answer to the screen helper immediately.
+    if (imageData && channel) {
       channel.postMessage({
-        t:"screen-answer",
-        text:answer
+        t: "screen-answer",
+        text: answer
       });
     }
 
-    animateText(reply, answer);
+    displayAnswer(reply, answer);
 
     history.push(
-      {role:"user",content:question},
-      {role:"assistant",content:answer}
+      { role: "user", content: question },
+      { role: "assistant", content: answer }
     );
 
     if (history.length > 12) {
-      history.splice(0,history.length-12);
+      history.splice(0, history.length - 12);
     }
 
-    status("Ready");
+    setStatus("Connected · Ready");
 
   } catch (error) {
     const message = error.name === "AbortError"
@@ -192,53 +206,58 @@ async function askAI(userText, imageData) {
 
     reply.textContent = message;
 
-    // Send errors to the screen helper too.
-    if (imageData) {
+    if (imageData && channel) {
       channel.postMessage({
-        t:"screen-answer",
-        text:message
+        t: "screen-answer",
+        text: message
       });
     }
 
-    status(
-      error.name === "AbortError" ? "Stopped" : "Couldn't get an answer",
+    setStatus(
+      error.name === "AbortError"
+        ? "Stopped"
+        : "Couldn't get an answer: " + message,
       error.name !== "AbortError"
     );
+
+    console.error("Aluminum AI chat error:", error);
 
   } finally {
     busy = false;
     activeController = null;
     sendBtn.disabled = false;
     sendBtn.textContent = "Send ↑";
-    input.focus();
   }
 }
 
-$("form").addEventListener("submit", event => {
+// Handle normal chat submissions without refreshing the page.
+form.addEventListener("submit", event => {
   event.preventDefault();
+  event.stopPropagation();
 
-  const text = input.value.trim();
+  const message = input.value.trim();
 
-  if (!text || busy) return;
+  if (!message || busy) return;
 
   input.value = "";
   input.style.height = "auto";
 
-  askAI(text);
+  askAI(message);
 });
 
 input.addEventListener("input", () => {
   input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight,150) + "px";
+  input.style.height = Math.min(input.scrollHeight, 150) + "px";
 });
 
 input.addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
-    $("form").requestSubmit();
+    form.requestSubmit();
   }
 });
 
+// Example prompt buttons.
 document.querySelectorAll("[data-prompt]").forEach(button => {
   button.addEventListener("click", () => {
     input.value = button.dataset.prompt;
@@ -246,22 +265,25 @@ document.querySelectorAll("[data-prompt]").forEach(button => {
   });
 });
 
-// Respond to the screen helper's connection checks.
-channel.onmessage = event => {
-  const message = event.data || {};
+// Screen helper connection and screenshot requests.
+if (channel) {
+  channel.onmessage = event => {
+    const message = event.data || {};
 
-  if (message.t === "helper-ping") {
-    channel.postMessage({t:"helper-pong"});
-  }
+    if (message.t === "helper-ping") {
+      channel.postMessage({ t: "helper-pong" });
+    }
 
-  if (message.t === "ask" && message.mode === "image") {
-    askAI(
-      "Please answer the question shown in the selected screenshot. Explain it clearly step by step, check your work, and include the final answer.",
-      message.image
-    );
-  }
-};
+    if (message.t === "ask" && message.mode === "image") {
+      askAI(
+        "Please answer the question shown in the selected screenshot. Explain it clearly step by step, check your work, and include the final answer.",
+        message.image
+      );
+    }
+  };
+}
 
+// Open screen helper.
 $("helperBtn").addEventListener("click", () => {
   const popup = window.open(
     "popup.html",
@@ -270,19 +292,47 @@ $("helperBtn").addEventListener("click", () => {
   );
 
   if (!popup) {
-    status("Your browser blocked the popup. Allow popups for this site and try again.",true);
+    setStatus(
+      "Your browser blocked the popup. Allow popups for this site and try again.",
+      true
+    );
   } else {
     popup.focus();
   }
 });
 
-fetch(API_URL.replace(/\/chat\/?$/,"/"))
-  .then(response => {
-    if (!response.ok) throw new Error("Backend unavailable");
-    return response.json();
-  })
-  .then(() => status("Connected to Aluminum AI"))
-  .catch(() => status("AI backend isn't connected. Check your Cloudflare Worker.",true));
+// Check that the Cloudflare Worker is reachable.
+async function checkConnection() {
+  try {
+    const response = await fetch(
+      "https://aluminumai.nickmoniri50.workers.dev/",
+      { method: "GET" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Worker returned HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (data.ok) {
+      setStatus("Connected to Aluminum AI · Ready");
+    } else {
+      setStatus("Worker responded, but its status is unexpected.", true);
+    }
+
+  } catch (error) {
+    console.error("Aluminum AI connection error:", error);
+    setStatus(
+      "Cannot connect to Aluminum AI. Check the Worker and allowed website origin.",
+      true
+    );
+  }
+}
+
+checkConnection();
+
+})();
 </script>
 </body>
 </html>
