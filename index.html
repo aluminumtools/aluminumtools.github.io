@@ -554,7 +554,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     <section class="home-panel"><h2>What’s New</h2><p class="home-sub">Latest additions and helpful updates.</p><div class="update-list">
       <div class="update-item"><i class="update-dot"></i><div><strong>Welcome to the new Home tab</strong><span>Your clock, suggestions, and quick links are now in one place.</span></div></div>
       <div class="update-item"><i class="update-dot"></i><div><strong>Math video library improvements</strong><span>Video thumbnails load on demand to help browsing stay fast.</span></div></div>
-      <div class="update-item"><i class="update-dot"></i><div><strong>Help keep the library working</strong><span>Found a broken activity or math video? Send a report below.</span></div></div>
+      <div class="update-item"><i class="update-dot"></i><div><strong>Help keep the library working</strong><span>Found a broken activity or movie link? Send a report below.</span></div></div>
     </div></section>
     <section class="home-panel"><h2>Suggestions for you</h2><p class="home-sub">Not sure what to do? Pick something.</p><div class="suggest-list">
       <div class="suggest-item"><i class="update-dot"></i><div><strong>Try something new</strong><span>Find a math activity to try.</span><div class="home-actions"><button id="suggestGame">Pick a Math Activity</button></div></div></div>
@@ -1573,18 +1573,9 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
   const poll = setInterval(sync, 1000); setTimeout(() => clearInterval(poll), 25000);
   setTimeout(() => { if (games.length) return; clearInterval(poll); if (!games.length) { wall.classList.remove("show"); $("wallNote").hidden = true; $("count").textContent = ""; } }, 15000);
 })();
-// Warn only when there is actual unfinished text in an editable field.
-  // Browsers show their own standard leave-site confirmation dialog.
-  let aluminumHasUnsavedWork = false;
-  function aluminumCheckUnsavedWork() {
-    aluminumHasUnsavedWork = Array.from(document.querySelectorAll("input:not([type=search]):not([type=checkbox]):not([type=radio]), textarea"))
-      .some(el => Boolean((el.value || "").trim()));
-  }
-  document.addEventListener("input", aluminumCheckUnsavedWork, true);
-  document.addEventListener("change", aluminumCheckUnsavedWork, true);
-  document.addEventListener("submit", () => { aluminumHasUnsavedWork = false; }, true);
+// Always ask for confirmation before the browser closes or leaves this page.
+  // Browsers display their built-in confirmation dialog; custom wording is not permitted.
   window.addEventListener("beforeunload", event => {
-    if (!aluminumHasUnsavedWork) return;
     event.preventDefault();
     event.returnValue = "";
   });
