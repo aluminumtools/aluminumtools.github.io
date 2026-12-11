@@ -212,6 +212,26 @@ button:disabled{opacity:.38;cursor:not-allowed}
   .stage video{max-height:30vh}
   #ans{min-height:75px}
 }
+
+/* Educational study-space styling */
+body{background-color:var(--bg);background-image:linear-gradient(rgba(169,227,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(169,227,255,.035) 1px,transparent 1px),radial-gradient(ellipse at 10% 0%,#253341 0%,transparent 45%);background-size:28px 28px,28px 28px,auto}
+.top{padding-bottom:11px}
+.brand-sub{letter-spacing:1.15px;text-transform:uppercase}
+.logo{border-radius:12px;position:relative}
+.logo:after{content:'∑';position:absolute;right:-5px;bottom:-5px;width:15px;height:15px;display:grid;place-items:center;border-radius:6px;background:#a9e3ff;color:#07111a;font-size:10px;font-weight:900;border:2px solid var(--bg)}
+.card{border-radius:17px;background:linear-gradient(145deg,rgba(29,39,51,.97),rgba(19,25,34,.97));border-color:rgba(169,227,255,.15)}
+.section-title{font-size:12px;letter-spacing:.2px}
+.step{border-radius:7px;font-weight:850;box-shadow:inset 0 0 0 1px #a9e3ff18}
+.instructions{font-size:11.5px}
+.stage{border-radius:14px;background-color:#090d13;background-image:linear-gradient(rgba(169,227,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(169,227,255,.035) 1px,transparent 1px),radial-gradient(circle at center,#1c2732,#090c11 75%);background-size:22px 22px,22px 22px,auto}
+#ans{border-radius:14px;background:linear-gradient(145deg,#111923,#0d1219);border-color:rgba(169,227,255,.17)}
+#ans:not(.hint):not(.err){border-color:#80e2ad40}
+.cropBox{border-radius:14px}
+button{border-radius:13px}
+.primary{background:linear-gradient(135deg,#d4f2ff,#8bd6fa);box-shadow:0 5px 18px #75cafa20,inset 0 1px #ffffff80}
+.foot{padding-top:2px}
+.small{max-width:440px;margin:0 auto;line-height:1.5}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -221,7 +241,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
     <div class="logo">A</div>
     <div>
       <div class="brand-name">ALUMINUM</div>
-      <div class="brand-sub">SCREEN ASSISTANT</div>
+      <div class="brand-sub">STUDY SCREEN HELPER</div>
     </div>
   </div>
   <div class="connection">
@@ -233,7 +253,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
 <section class="card">
   <div class="section-title">
     <span class="step">1</span>
-    Share your screen
+    Share your study screen
   </div>
   <div class="row">
     <button id="share" type="button" class="primary">Share screen</button>
@@ -247,7 +267,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
 <section class="card">
   <div class="section-title">
     <span class="step">2</span>
-    Select the question
+    Choose a problem
   </div>
   <div class="stage" id="stage" hidden>
     <div class="videoWrap" id="videoWrap">
@@ -270,7 +290,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
 <section class="card">
   <div class="section-title">
     <span class="step">3</span>
-    Get your answer
+    Work through the solution
   </div>
   <div class="row">
     <button id="answer" class="primary" type="button" disabled>✦ Answer question</button>
@@ -281,7 +301,7 @@ button:disabled{opacity:.38;cursor:not-allowed}
     Your answer will appear here. Select a question above to get started.
   </div>
   <div class="foot" style="margin-top:9px">
-    <span id="meta">Aluminum AI · Step-by-step help</span>
+    <span id="meta">Tutor AI · Step-by-step learning</span>
     <button id="copy" type="button" hidden>Copy answer</button>
   </div>
 </section>
@@ -333,7 +353,7 @@ $("share").addEventListener("click",async()=>{
     setStatus("Screen is being shared",true);
     $("instructions").textContent="Your screen is shared. Click Select question and drag around the problem in the preview.";
     ans.className="hint";
-    ans.textContent="Screen shared. Select the question you want Aluminum AI to answer.";
+    ans.textContent="Screen shared. Choose a problem you want Aluminum AI to answer.";
   }catch(e){
     stopShare();
     ans.className="err";
