@@ -150,7 +150,7 @@ body{
     </div>
   </header>
 
-  <div class="status" id="status" role="status">Connecting to Aluminum AI…</div>
+  <div class="status" id="status" role="status">Ready to help</div>
 
   <main id="log" aria-live="polite">
     <div class="welcome" id="welcome">
@@ -376,13 +376,18 @@ $("helperBtn").addEventListener("click", () => {
   }
 });
 
-fetch(API_URL.replace(/\/chat\/?$/,"/"))
+// The chat UI is ready immediately. Check the worker in the background so a
+// slow health-check request never delays the first usable screen.
+const healthController = new AbortController();
+const healthTimeout = setTimeout(() => healthController.abort(), 4500);
+fetch(API_URL.replace(/\/chat\/?$/, "/"), {signal:healthController.signal})
   .then(response => {
     if (!response.ok) throw new Error("Backend unavailable");
     return response.json();
   })
-  .then(() => status("Connected to Aluminum AI"))
-  .catch(() => status("AI backend isn't connected. Check your Cloudflare Worker.",true));
+  .then(() => status("Ready · Connected to Aluminum AI"))
+  .catch(() => status("Ready · AI connection will be checked when you send a message"))
+  .finally(() => clearTimeout(healthTimeout));
 </script>
 </body>
 </html>
