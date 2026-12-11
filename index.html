@@ -768,7 +768,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       </div>
       <div class="brit-frame-wrap">
         <div class="brit-frame-shell" id="britFrameShell">
-          <iframe id="tutorAIFrame" src="ai.html" title="Tutor AI Helper — ask questions and explore topics" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="display-capture; clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+          <iframe id="tutorAIFrame" src="ai.html" loading="lazy" title="Tutor AI Helper — ask questions and explore topics" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="display-capture; clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
           <div class="brit-adaptive-overlay" id="britAdaptiveOverlay" aria-hidden="true"></div>
         </div>
       </div>
@@ -1735,6 +1735,43 @@ window.addEventListener("message", async (e) => {
     reply("ok");
   } catch (err) { reply("error"); }
 });
+</script>
+
+
+<!-- Aluminum performance improvements: suspend visual work when the page is backgrounded. -->
+<style id="aluminum-performance-optimizations">
+  /* Keep the fixed effects layer from intercepting input or creating extra hit-testing work. */
+  #fx { pointer-events:none; }
+  /* Browsers can skip rendering work for off-screen page panels. */
+  .page { content-visibility:auto; contain-intrinsic-size:auto 900px; }
+  html.aluminum-tab-hidden *, html.aluminum-tab-hidden *::before,
+  html.aluminum-tab-hidden *::after {
+    animation-play-state:paused !important;
+    transition-duration:0s !important;
+    caret-color:transparent !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior:auto !important; }
+  }
+</style>
+<script id="aluminum-performance-manager">
+(()=>{
+  const root=document.documentElement;
+  let lastVisibility=document.visibilityState;
+  const sync=()=>{
+    const hidden=document.visibilityState==='hidden';
+    root.classList.toggle('aluminum-tab-hidden',hidden);
+    if(hidden){
+      // Pause decorative/video media only. Audio is deliberately left alone so music keeps playing.
+      document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(_){}});
+    }
+    lastVisibility=document.visibilityState;
+  };
+  document.addEventListener('visibilitychange',sync,{passive:true});
+  window.addEventListener('pagehide',()=>root.classList.add('aluminum-tab-hidden'),{passive:true});
+  window.addEventListener('pageshow',sync,{passive:true});
+  sync();
+})();
 </script>
 </body>
 </html>
