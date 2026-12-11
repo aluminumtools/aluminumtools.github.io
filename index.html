@@ -777,7 +777,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       </div>
       <div class="brit-frame-wrap">
         <div class="brit-frame-shell" id="britFrameShell">
-          <iframe id="tutorAIFrame" src="ai.html" loading="lazy" title="Tutor AI Helper — ask questions and explore topics" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="display-capture; clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+          <iframe id="tutorAIFrame" src="ai.html" loading="eager" fetchpriority="high" title="Tutor AI Helper — ask questions and explore topics" referrerpolicy="strict-origin-when-cross-origin" allow="display-capture; clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
           <div class="brit-adaptive-overlay" id="britAdaptiveOverlay" aria-hidden="true"></div>
         </div>
       </div>
@@ -1028,7 +1028,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
   { title: "Toy Story 3.mp4", url: "https://drive.google.com/file/d/13msxxmyEco7CRBkO_Ju1SMx5KK4r4Su8/view" },
   { title: "[not found / no permission]", url: "https://drive.google.com/file/d/1Yz1KbjjTSHpfaAtuEj2brum8qjVM8Vhz/view?usp=drive_link" },
 ];
-  const defaults = {accent:"silver", dim:70, size:"m", particles:true, anim:true, featured:true, picks:true, popular:true, compact:false, largeText:false, rememberPage:true, playlistDrawer:true, autoCloak:false};
+  const defaults = {accent:"silver", dim:70, size:"m", particles:true, anim:true, featured:true, picks:true, popular:true, compact:false, largeText:false, rememberPage:true, playlistDrawer:true, autoCloak:true};
   const ACCENTS = {silver:["#eef1f5","#98a0a9"], blue:["#a9c0ff","#5b7cff"], purple:["#d9bcff","#9a6bff"], green:["#a8f0c8","#3fbf84"], red:["#ffbcbc","#e5484d"]};
   const SIZES = {s:["150px","160px"], m:["190px","200px"], l:["240px","250px"]};
   const SCHEMA = [
@@ -1050,11 +1050,22 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     {k:"rememberPage", t:"toggle", l:"Remember last tab", d:"Return to the same main tab when you reopen Aluminum"},
     {k:"playlistDrawer", t:"toggle", l:"Show playlist drawer", d:"Show or hide the Spotify playlist side drawer on every tab"},
     {h:"Privacy & tabs"},
-    {k:"autoCloak", t:"toggle", l:"Auto Cloak", d:"Automatically try to open a blank-tab version after your first interaction."},
-    {k:"openCloakNow", t:"action", l:"Open in about:blank now", d:"Open Aluminum in a blank tab only when you press this button. Does not change Auto Cloak."}
+    {k:"autoCloak", t:"toggle", l:"Auto Cloak", d:"Try to open a blank-tab version automatically as soon as the page loads. Your browser may block automatic pop-ups."},
+    {k:"openCloakNow", t:"action", l:"Open in about:blank now", d:"Manually open Aluminum in a blank tab if your browser blocks Auto Cloak."}
   ];
   let cfg = {...defaults};
-  try { const sv = localStorage.getItem("aluminum-settings"); if (sv) cfg = {...defaults, ...JSON.parse(sv)}; } catch(e) {}
+  try {
+    const sv = localStorage.getItem("aluminum-settings");
+    if (sv) cfg = {...defaults, ...JSON.parse(sv)};
+    // Enable Auto Cloak on the first visit to this version, even if an older
+    // Aluminum settings record had autoCloak=false. After this first setup,
+    // the user's toggle choice is respected normally.
+    if (localStorage.getItem("aluminum-auto-cloak-initialized") !== "1") {
+      cfg.autoCloak = true;
+      localStorage.setItem("aluminum-auto-cloak-initialized", "1");
+      localStorage.setItem("aluminum-settings", JSON.stringify(cfg));
+    }
+  } catch(e) { cfg.autoCloak = true; }
   const saveCfg = () => { try { localStorage.setItem("aluminum-settings", JSON.stringify(cfg)); } catch(e) {} };
 
   /* ---------- open Aluminum inside an about:blank tab ---------- */
@@ -1066,9 +1077,9 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     const hiddenPage = ["games", "movies", "flexi"].includes(page) || document.body.classList.contains("ai-focus");
     cloakButton.hidden = hiddenPage || window.self !== window.top;
   }
-  function openCloakedSite() {
+  function openCloakedSite(showBlockedMessage = true) {
     const w = window.open("about:blank", "_blank");
-    if (!w) { alert("Your browser blocked the blank tab. Allow pop-ups for Aluminum and try again."); return false; }
+    if (!w) { if (showBlockedMessage) alert("Your browser blocked the blank tab. Allow pop-ups for Aluminum and try again."); return false; }
     try {
       w.document.title = "Aluminum";
       w.document.documentElement.style.cssText = "height:100%;background:#08090b";
@@ -1084,14 +1095,14 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     return true;
   }
   if (cloakButton) cloakButton.addEventListener("click", () => { autoCloakTriggered = true; document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true); openCloakedSite(); });
-  function autoCloakOnFirstInteraction(event) {
+  function attemptAutoCloak() {
     if (autoCloakTriggered || !cfg.autoCloak || window.self !== window.top) return;
-    if (event && event.target && event.target.closest && event.target.closest("#aluminumCloakButton,[data-manual-cloak]")) return;
     autoCloakTriggered = true;
-    document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true);
-    openCloakedSite();
+    // Attempt immediately during page startup. Browsers may block this because
+    // automatic tabs without a user gesture are restricted; the manual button remains available.
+    openCloakedSite(false);
   }
-  if (cfg.autoCloak && window.self === window.top) document.addEventListener("pointerdown", autoCloakOnFirstInteraction, true);
+  if (cfg.autoCloak && window.self === window.top) attemptAutoCloak();
 
 
   function applyCfg() {
@@ -1113,7 +1124,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       const row = document.createElement("div"); row.className = "srow";
       const lab = document.createElement("div"); lab.innerHTML = "<b></b><small></small>"; lab.firstChild.textContent = o.l; lab.lastChild.textContent = o.d;
       let ctl;
-      const set = v => { cfg[o.k] = v; saveCfg(); if (o.k === "autoCloak") { autoCloakTriggered = false; document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true); if (v && window.self === window.top) document.addEventListener("pointerdown", autoCloakOnFirstInteraction, true); } applyCfg(); renderSettings(); };
+      const set = v => { cfg[o.k] = v; saveCfg(); if (o.k === "autoCloak") { autoCloakTriggered = false; if (v && window.self === window.top) { autoCloakTriggered = true; openCloakedSite(); } } applyCfg(); renderSettings(); };
       if (o.t === "toggle") { ctl = document.createElement("button"); ctl.className = "tg" + (cfg[o.k] ? " on" : ""); ctl.setAttribute("role", "switch"); ctl.setAttribute("aria-checked", !!cfg[o.k]); ctl.onclick = () => set(!cfg[o.k]); }
       else if (o.t === "action") { ctl = document.createElement("button"); ctl.type = "button"; ctl.textContent = "Open now ↗"; ctl.setAttribute("data-manual-cloak", "true"); ctl.style.cssText = "flex:none;padding:10px 14px;border:1px solid rgba(220,225,235,.3);border-radius:12px;background:linear-gradient(180deg,#343941,#191c21);color:#f4f6fa;font:700 12px system-ui;cursor:pointer;white-space:nowrap"; ctl.onclick = () => { autoCloakTriggered = true; document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true); openCloakedSite(); }; }
       else if (o.t === "seg") { ctl = document.createElement("div"); ctl.className = "seg"; o.opts.forEach(([v, n]) => { const b = document.createElement("button"); b.textContent = n; b.className = cfg[o.k] === v ? "on" : ""; b.onclick = () => set(v); ctl.appendChild(b); }); }
@@ -1125,7 +1136,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
   $("settingsOpen").onclick = () => { renderSettings(); $("settingsModal").classList.add("open"); };
   $("settingsClose").onclick = () => $("settingsModal").classList.remove("open");
   $("settingsModal").onclick = e => { if (e.target === $("settingsModal")) $("settingsModal").classList.remove("open"); };
-  $("resetSet").onclick = () => { cfg = {...defaults}; autoCloakTriggered = false; document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true); saveCfg(); applyCfg(); renderSettings(); };
+  $("resetSet").onclick = () => { cfg = {...defaults}; autoCloakTriggered = false; saveCfg(); applyCfg(); renderSettings(); };
 
   /* ---------- soft floating particles ---------- */
   const fx = $("fx"), fctx = fx.getContext("2d"), sprite = document.createElement("canvas");
