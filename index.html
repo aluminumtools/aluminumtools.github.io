@@ -1078,6 +1078,8 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     cloakButton.hidden = hiddenPage || window.self !== window.top;
   }
   function openCloakedSite(showBlockedMessage = true) {
+    // This must run directly inside a user gesture if the browser blocks the
+    // page-load attempt. Do not use noopener: we need to populate the blank tab.
     const w = window.open("about:blank", "_blank");
     if (!w) { if (showBlockedMessage) alert("Your browser blocked the blank tab. Allow pop-ups for Aluminum and try again."); return false; }
     try {
@@ -1092,15 +1094,38 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       frame.style.cssText = "display:block;width:100%;height:100%;border:0;background:#08090b";
       w.document.body.appendChild(frame);
     } catch (err) { try { w.location.href = window.location.href; } catch (_) {} }
+    // A tab opened by the user generally cannot be script-closed. Try once;
+    // if the browser refuses, replace its URL with blank so the original link
+    // is no longer left visible in the old tab.
+    try {
+      window.close();
+      setTimeout(() => { if (!window.closed) { try { window.location.replace("about:blank"); } catch (_) {} } }, 120);
+    } catch (_) { try { window.location.replace("about:blank"); } catch (_) {} }
     return true;
   }
-  if (cloakButton) cloakButton.addEventListener("click", () => { autoCloakTriggered = true; document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true); openCloakedSite(); });
+  function stopAutoCloakFallback() {
+    document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true);
+    document.removeEventListener("keydown", autoCloakOnFirstInteraction, true);
+  }
+  function autoCloakOnFirstInteraction(event) {
+    if (!cfg.autoCloak || autoCloakTriggered || window.self !== window.top) return;
+    // Ignore the settings switch/button; those controls have their own handler.
+    if (event && event.target && event.target.closest && event.target.closest("[data-manual-cloak],#settingsOpen,#settingsClose")) return;
+    autoCloakTriggered = true;
+    stopAutoCloakFallback();
+    openCloakedSite(false);
+  }
+  if (cloakButton) cloakButton.addEventListener("click", () => { autoCloakTriggered = true; stopAutoCloakFallback(); openCloakedSite(); });
   function attemptAutoCloak() {
     if (autoCloakTriggered || !cfg.autoCloak || window.self !== window.top) return;
     autoCloakTriggered = true;
-    // Attempt immediately during page startup. Browsers may block this because
-    // automatic tabs without a user gesture are restricted; the manual button remains available.
-    openCloakedSite(false);
+    // Try at page load. If the browser blocks it, open on the very first
+    // genuine interaction rather than requiring a Settings toggle.
+    if (!openCloakedSite(false)) {
+      autoCloakTriggered = false;
+      document.addEventListener("pointerdown", autoCloakOnFirstInteraction, true);
+      document.addEventListener("keydown", autoCloakOnFirstInteraction, true);
+    }
   }
   if (cfg.autoCloak && window.self === window.top) attemptAutoCloak();
 
@@ -1124,7 +1149,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       const row = document.createElement("div"); row.className = "srow";
       const lab = document.createElement("div"); lab.innerHTML = "<b></b><small></small>"; lab.firstChild.textContent = o.l; lab.lastChild.textContent = o.d;
       let ctl;
-      const set = v => { cfg[o.k] = v; saveCfg(); if (o.k === "autoCloak") { autoCloakTriggered = false; if (v && window.self === window.top) { autoCloakTriggered = true; openCloakedSite(); } } applyCfg(); renderSettings(); };
+      const set = v => { cfg[o.k] = v; saveCfg(); if (o.k === "autoCloak") { autoCloakTriggered = false; stopAutoCloakFallback(); if (v && window.self === window.top) { autoCloakTriggered = true; openCloakedSite(); } else if (!v) { stopAutoCloakFallback(); } } applyCfg(); renderSettings(); };
       if (o.t === "toggle") { ctl = document.createElement("button"); ctl.className = "tg" + (cfg[o.k] ? " on" : ""); ctl.setAttribute("role", "switch"); ctl.setAttribute("aria-checked", !!cfg[o.k]); ctl.onclick = () => set(!cfg[o.k]); }
       else if (o.t === "action") { ctl = document.createElement("button"); ctl.type = "button"; ctl.textContent = "Open now ↗"; ctl.setAttribute("data-manual-cloak", "true"); ctl.style.cssText = "flex:none;padding:10px 14px;border:1px solid rgba(220,225,235,.3);border-radius:12px;background:linear-gradient(180deg,#343941,#191c21);color:#f4f6fa;font:700 12px system-ui;cursor:pointer;white-space:nowrap"; ctl.onclick = () => { autoCloakTriggered = true; document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true); openCloakedSite(); }; }
       else if (o.t === "seg") { ctl = document.createElement("div"); ctl.className = "seg"; o.opts.forEach(([v, n]) => { const b = document.createElement("button"); b.textContent = n; b.className = cfg[o.k] === v ? "on" : ""; b.onclick = () => set(v); ctl.appendChild(b); }); }
