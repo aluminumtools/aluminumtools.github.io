@@ -541,10 +541,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 }
 </style>
 
-<style id="aluminum-cloak-control-styles">
-@media(max-width:600px){}
-@media(prefers-reduced-motion:reduce){}
-</style>
+
 </head>
 <body>
 <div class="bg"><i class="o1"></i><i class="o2"></i><i class="o3"></i><div class="dimmer"></div></div>
@@ -1072,7 +1069,6 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     if (cfg.rememberPage && ["home","games","movies","tools"].includes(id)) { try { localStorage.setItem("aluminum-last-page", id); } catch(e) {} }
     document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
     document.querySelectorAll(".nav").forEach(b => b.classList.toggle("active", b.dataset.page === id));
-    updateCloakButton(id);
     if (!$("pbOverlay")) holdFx(false);
     scrollTo({top:0});
   }
@@ -1085,7 +1081,6 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     if (force) f.src = "about:blank";
     if (force || f.src !== u) setTimeout(() => { f.src = u; }, force ? 30 : 0);
   }
-  updateCloakButton(document.querySelector(".page.active")?.id || "home");
   document.querySelectorAll(".nav").forEach(b => b.onclick = () => showPage(b.dataset.page));
   if (cfg.rememberPage) { try { const last = localStorage.getItem("aluminum-last-page"); if (["home","games","movies","tools"].includes(last)) showPage(last); } catch(e) {} }
   const openWorkingAI = $("openWorkingAI");
