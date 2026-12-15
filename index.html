@@ -127,7 +127,6 @@ html.compact-ui main{padding-top:18px}
 html.compact-ui .home-panel{padding:16px}
 html.compact-ui .grid{gap:12px}
 html.compact-ui .home-grid{gap:12px}
-html.hide-playlist-drawer #spotifyPlaylistToggle,html.hide-playlist-drawer #spotifyPlaylistContents{display:none!important}
 @media(max-width:600px){#settingsModal .modalBox{padding:20px}#settingsModal .mhead{top:-20px;margin:-20px 0 6px}.srow{gap:10px}.srow small{max-width:230px}}
 .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .sh{margin:22px 0 2px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -319,12 +318,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 @media(prefers-reduced-motion:reduce){.spotify-playlist-toggle{transition:none!important;will-change:auto}}
 
 /* Performance: pause expensive decorative background motion while pasting/using the playlist URL field. */
-body:has(#spotifyPlaylistUrl:focus) .bg:before{animation-play-state:paused!important;will-change:auto!important}
-body:has(#spotifyPlaylistUrl:focus) .hero h1,
-body:has(#spotifyPlaylistUrl:focus) .eyebrow,
-body:has(#spotifyPlaylistUrl:focus) .hero p,
-body:has(#spotifyPlaylistUrl:focus) .searchWrap,
-body:has(#spotifyPlaylistUrl:focus) .chips{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.bg:before{animation:none!important;will-change:auto!important}}
 
 /* Keep typing/pasting responsive in the playlist field: pause decorative motion while focused. */
@@ -548,28 +541,9 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 }
 </style>
 
-<style id="spotify-global-arrow-volume-polish">
-/* Keep the playlist handle above every tab, overlay, and card. */
-#spotifyPlaylistToggle.spotify-playlist-toggle{position:fixed!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:2147483000!important;right:0!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;}
-#spotifyPlaylistToggle[hidden]{display:flex!important;visibility:visible!important;}
-#spotifyPlaylistToggle[aria-expanded="true"]{right:min(380px,calc(100vw - 34px))!important;}
-#spotifyPlaylistContents{z-index:2147482999!important;}
-.spotify-volume-row{display:flex;align-items:center;gap:11px;margin:0 9px 10px;padding:11px 13px;border:1px solid #34373e;border-radius:12px;background:linear-gradient(180deg,#191a1e,#101114);color:#dfe2e8;}
-.spotify-volume-row label{font-size:12px;font-weight:600;white-space:nowrap;}
-.spotify-volume-row input[type="range"]{flex:1;min-width:0;accent-color:#d7dbe2;cursor:pointer;}
-.spotify-volume-value{min-width:36px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:#b7bbc4;}
-.spotify-volume-note{margin:0 12px 10px;color:#969ba5;font-size:10px;line-height:1.45;}
-@media(max-width:520px){#spotifyPlaylistToggle[aria-expanded="true"]{right:calc(100vw - 30px)!important}.spotify-volume-row{margin:0 7px 8px;padding:10px;}}
-</style>
-
-
 <style id="aluminum-cloak-control-styles">
-#aluminumCloakButton{position:fixed;right:22px;bottom:22px;z-index:120;display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid rgba(220,225,235,.38);border-radius:999px;background:linear-gradient(180deg,#30343b,#15171b);color:#f4f6fa;font:700 13px/1 system-ui,sans-serif;letter-spacing:.2px;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease}
-#aluminumCloakButton:hover{transform:translateY(-3px);background:linear-gradient(180deg,#414650,#1b1e23);border-color:rgba(255,255,255,.65)}
-#aluminumCloakButton:active{transform:translateY(0) scale(.97)}
-#aluminumCloakButton[hidden]{display:none!important}
-@media(max-width:600px){#aluminumCloakButton{right:13px;bottom:13px;padding:11px 14px}}
-@media(prefers-reduced-motion:reduce){#aluminumCloakButton{transition:none}}
+@media(max-width:600px){}
+@media(prefers-reduced-motion:reduce){}
 </style>
 </head>
 <body>
@@ -614,23 +588,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       <span class="working-ai-description">Get step-by-step help with math questions, concepts, and homework from your AI tutor.</span>
       <span class="working-ai-launch">Open Tutor <b aria-hidden="true">↗</b></span>
     </button>
-    <section class="home-panel music-panel"><h2>Import Playlist</h2>
-      <p class="home-sub">Paste a Spotify playlist link to listen inside Aluminum.</p>
-      <div class="spotify-embed-wrap" style="margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:14px">
-        <label for="spotifyPlaylistUrl" class="home-sub">Spotify playlist link</label>
-        <div class="music-controls"><input class="home-input" id="spotifyPlaylistUrl" type="url" placeholder="Paste a Spotify playlist link…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"><button class="go" id="spotifyImportPlaylist" type="button">Import Playlist</button></div>
-        <div id="musicStatus" class="music-status" role="status" aria-live="polite" style="margin-top:10px">Paste a playlist link, then click Import Playlist.</div>
-        <button id="spotifyPlaylistToggle" class="spotify-playlist-toggle" type="button" aria-expanded="false" aria-label="Open playlist" aria-controls="spotifyPlaylistContents">
-          <span id="spotifyPlaylistArrow" class="spotify-playlist-arrow" aria-hidden="true"><svg class="spotify-arrow-image" viewBox="0 0 24 24" focusable="false"><path d="M15 5 8 12l7 7" /></svg></span>
-        </button>
-        <div id="spotifyPlaylistContents" class="spotify-playlist-contents" hidden>
-          <div class="spotify-popup-head"><strong>♫ Your playlist</strong><button id="spotifyPlaylistClose" class="spotify-popup-close" type="button" aria-label="Close playlist">×</button></div>
-          <div id="spotifyPlaylistEmptyState" class="spotify-playlist-empty"><div class="spotify-empty-icon">♫</div><strong>Your playlist, always within reach</strong><p>Open the Tools tab, paste a Spotify playlist link, and choose <b>Import Playlist</b>. It will appear here.</p></div>
-<p class="spotify-volume-note" id="spotifyVolumeNote">Tip: Use the volume controls inside the Spotify player. Spotify embeds do not support an external volume slider.</p>
-          <iframe id="spotifySearchFrame" title="Spotify playlist player" style="display:block;width:100%;height:500px;border:0;border-radius:14px;background:#111;margin-top:0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" src="about:blank"></iframe>
-        </div>
-      </div>
-    </section>
+    
     <section class="home-panel calculator-panel" id="calculatorPanel"><div class="calc-heading"><div><h2>Calculator</h2><p class="home-sub">Everyday math, or expand into scientific mode.</p></div><button class="calc-expand" id="calcExpand" aria-expanded="false">⤢ Scientific</button></div><div class="calc-modebar"><span id="calcModeLabel">STANDARD MODE</span><button class="calc-mode" id="calcAngle" hidden>DEG</button></div><input class="calc-display" id="calcDisplay" value="0" inputmode="decimal" aria-label="Calculator display" autocomplete="off" spellcheck="false"><div class="calc-grid" id="calcScientific" hidden>
       <button class="calc-key operator" data-sci="sin">sin</button><button class="calc-key operator" data-sci="cos">cos</button><button class="calc-key operator" data-sci="tan">tan</button><button class="calc-key operator" data-sci="sqrt">√x</button><button class="calc-key operator" data-sci="square">x²</button>
       <button class="calc-key operator" data-sci="asin">sin⁻¹</button><button class="calc-key operator" data-sci="acos">cos⁻¹</button><button class="calc-key operator" data-sci="atan">tan⁻¹</button><button class="calc-key operator" data-sci="log">log</button><button class="calc-key operator" data-sci="ln">ln</button>
@@ -771,13 +729,11 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
         <div class="brit-app-title"><strong>Tutor AI Helper</strong></div>
         <div class="brit-actions">
           <button class="brit-action" id="britReload" type="button" title="Reload the embedded chatbot">↻ Reload</button>
-          <button class="brit-action" id="britFullscreen" type="button" title="Expand the chatbot to full screen">⛶ Full screen</button>
-          <a class="brit-action primary" href="ai.html" target="_blank" rel="noopener noreferrer">Open separately ↗</a>
         </div>
       </div>
       <div class="brit-frame-wrap">
         <div class="brit-frame-shell" id="britFrameShell">
-          <iframe id="tutorAIFrame" src="ai.html" loading="eager" fetchpriority="high" title="Tutor AI Helper — ask questions and explore topics" referrerpolicy="strict-origin-when-cross-origin" allow="display-capture; clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+          <iframe id="tutorAIFrame" src="ai.html" loading="lazy" title="Tutor AI Helper — ask questions and explore topics" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="display-capture; clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
           <div class="brit-adaptive-overlay" id="britAdaptiveOverlay" aria-hidden="true"></div>
         </div>
       </div>
@@ -789,7 +745,6 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       const frame=document.getElementById('tutorAIFrame');
       const shell=document.getElementById('britFrameShell');
       const reload=document.getElementById('britReload');
-      const full=document.getElementById('britFullscreen');
       // Resize the overlay with the visible iframe viewport and available screen space.
       // Cross-origin browser security prevents reading the embedded chat DOM.
       const fitOverlay=()=>{
@@ -805,13 +760,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       if(frame) frame.addEventListener('load',fitOverlay);
       fitOverlay();
       if(reload&&frame) reload.addEventListener('click',()=>{frame.src='ai.html';});
-      if(full&&shell) full.addEventListener('click',async()=>{
-        try{
-          if(document.fullscreenElement){await document.exitFullscreen();}
-          else if(shell.requestFullscreen){await shell.requestFullscreen();}
-          else {window.open('ai.html','_blank','noopener');}
-        }catch(e){window.open('ai.html','_blank','noopener');}
-      });
+
     })();
   </script>
 </section><section class="page" id="movies">
@@ -822,7 +771,6 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
   <div id="wall"><script>(function(h,k,S){for(var s="",i=0,j=0;i<h.length;i+=2,j++)s+=String.fromCharCode(parseInt(h.substr(i,2),16)^k[j%k.length]);new Function("S",s)(S)})("3a5de05d5072837d55bd1a48708b601bc6767f40d72300e3524126a22f5de05d5072837d55bd5b1a7d8c7d49bd455274ca6106b7111f6fd72200fc0f5b28867755f2475b3d833906a71a402dd7414fe75a5d61c47449fa5e706e8b6078fa57562e9a7349e6567a689e3a53bb404664996649bd5a1f34c33e0aa31a1a3d98774fe0415d26996f17c50e6824dc2608a4050235d3245ea6050431dc200ca6050035df250fa30b0535d8770da60550308c250ea3070530dd200df3055631de205ea3560533dd2619b9110532d92308a3050730d82458a2010032dc700ca4040730de240ea2030163dc210df6055531df240fa3050434dc740df00407348f245ea3060432c83e19a3070034dc760dad000b308b245da2000432dc7008ad000231d9205ea3000565dc740ca0050730dc2509a3550563dd2609f0055630df250fb76e1d6b8b6213dd1a1f45d74919a30b0432dd260ca50400358b205da7550535dc260df00156308b2508a3070533dc710dac040531d8205ea3560533dd2609f3050430d2205da2000435dc250df00506318b205da3060532dc250da0015730d9240da3040736dc760da4050a308f205da3070163dd260cad040724c6300dad040731de250ba2000067d87409f3050030de245ea7560435dd260da4040730d32408a3020565dc710cac015630d3245da7550531dc2a09f3040031d9240ca3560533dd7309f3050630de240ca3060162dc210da30504348c245fa302053fdc7709f30507348f250fa20b0432c84f15f852432ea23b17d6780e5dd32217a70b1f37d82417a0021f37dc2b17a30b1f37da2517a40b1f34da2a66b9770e4b8b6653bb555f69856013d1524763c47c54e21b1a29d2240ff0061a2aa24006d852476ec47457fa5c412eae734ff01d5d699d3a12ba000563df3b17c5630e2e8c6755f6475a69843a5fbc484567983243a8010230dc2308a3010537c66317e6400e2490754bb718573d8c7d49bd420e36d16307e6401d6a8f7c5ce15b0877c13912ee4b6d3b996115f65b5274a97d5ff072472e9b3b00ed0e1b7ec13a43a90f022fc13a43a90f072fc13a43a90f042fc13a43a90f0b2fc13a43a90f0132c33b05ab0d033d97605ee1464168ca3041b7181b7ed42c05a51a1d7285414fe75a5d61c2210dbc084e2fc25612b97f0e24c53010c5631824c57e15ff40112aa73e52a8031f68d72217fe0e032a9e3e58b9545c3bda2952f31b6043a65412ee455274ca7f4fa8575c659f7f5efb471d6598775ae156766a8f7f5efb471b248e7b4db71a086b9e3c52f10e1161c83976f4475b28987355f15c5e2ec33c4ffa604774837c5cbd00052fc46157fc50562ed83e03bc085a60c2411db3601d768b605efb477d698e7712c61d4367987755e17d5c628f3c52fb4056749e505ef35c4163c27f4fb9601d688f6a4fc65a516a837c5cbc08566a99771bbd575c659f7f5efb471d64857642e94f5769896756f05d47288e7d58e05e56689e5757f05e56689e3b15f4434363847678fd5a5f62c27f4fbc087e3bc83119be5e4728837600e8565f758f6976a811107c8d3000e8445a688e7d4cbb6c6c7c8d6006f3465d659e7b54fb1b1a7d812f0aae471520897e5ef441676f877754e0471b72c36f00f3465d659e7b54fb13542ec36952f31b472f897e5ef441676f877754e0471b72c32952f31b587a967c10be0d0e56c47e5efb54476ec02112e7564773987c00fc551b6fd42f6bbb5f56688d6653bc5a0e36d1645ae713513bc87a4fe143403cc53d19be63686fc13966ae501520893c4bf44156689e5c54f1561520893c4bf44156689e5c54f1561d748f7f54e356706e837e5fbd501a3d9c7349b5400e6285714ef8565d72c47149f0524763af7e5ef8565d72c23048f6415a769e3012ae401d75987106f7187f3d993c5ae64a5d65d72300e61d40639e534fe1415a649f665ebd1157679e7316f7111f64c32948bb405672ab664fe75a51739e7713b75752728b3f56b71f7e2fd16115e65647479e6649fc5146728f3a19f1524767c7624bb71f6356c3294fe74a486f8c3a68b31560288b664fe75a51739e7748bc555c74c2645ae7136c67d72200ca520f55c4734fe1415a649f665ee61d5f6384754ffd086c67c13912ee455274ca4d55a8601d679e6649fc5146728f6160ca526e28847356f0085a60c24d55bb405f6f897713a51f062fd72f06b75752728b3f19b3156c68cb2f06b75752728b3f59b7151559843306a81157679e7316f8111520b57c1aa80e11628b665ab8434324c36115e65647479e6649fc5146728f3a64fb1f60288b664fe75a51739e7748ce6c525bc4645af946562fd16f46f6524765823a64bc484e75c47d55f0414169982f5de05d5072837d55bd1a4861c23b46ae500e75d17654f6465e63846615fd565262c4734be5565d62a97a52f9571b75c3294fa8405672be7b56f05c4672c2744efb50476f857c13bc48587a967513bc4e1f308f2112e8554668896652fa5d1342a93a53bc484774936953a81b1124c17a12bb415676867358f01b1c5db42216ac521e60b73d5cfc1f1124c3295dfa411b708b601be60e1124c66306a51f513d9b2e53bb5f56688d6653ae42183bd83b40f70e436798615edc5d472e823c48e0514072983a4ab9011a2adb2412cb70785dc26314a71a1645a13c57f05d5472824f00e6180e559e6052fb541d60987d56d65b5274a97d5ff01b512fd16f49f0474674843248bb40436a836613b71f112fc47452f9475674c25054fa5f5667843b00e8505272897a13ca1a48748f664ee75d13689f7e57ae4e4e609f7c58e15a5c68ca5e78bd50512f91645ae713593bda2913f3465d659e7b54fb135d7ec23b40fc551b6cd42f78bb5f56688d6653e94f1271837c5ffa441d608f6658fd1a4865883a55e05f5f2fd1605ee1464168d16f5df047506ec25160ff18185bc13004e30e112da24017ee505265827701b75d5c2b996654e756117bc33c4ffd565d2e8c6755f6475a69843a49bc4841639e6749fb134128857904e71d4763926613bc096374857f52e6561d748f785ef6471b2fd16f12bb475b63843a5de05d5072837d55bd4b1a7d9c7349b5560e42a93a43bc085620cc7715f9565d619e7a04f6511b63c32855ed1b1a3d973b60b7505272897a19c81b5d7ec32946bc1b1a3d97744efb50476f857c1bd27c1b43c36952f31b5469c3605ee1464168d17554a80208708b601bf80e685bd1744efb50476f857c1bd41b522f917b5dbd521a60856013e3524126902f0bae490f67c47e5efb54476ed16810be1a5a60c27f15fc5d5763925d5dbd52687cb73b07a51a5e289a6748fd1b525d904f12ae4e722eaf3b00e1414a7dab3a71c67c7d289a7349e6561b6a85715af960476998735cf01d54639e5b4ff05e1b24b5685ce5111a7a963060c8111a2f97715ae1505b2eb53b40e8721b56c3296ba85e0861c23b00e8405672be7b56f05c4672c2744efb50476f857c13bc487449c27c4ef95f1a7bc6230ea5031a3d9e6042ee7f702e8c6755f6475a69843a7ebc487449c25712e81a4e658b6658fd1b6c2f915574bd5d466a863b46e81a1b2fd1",[18,59,149,51,51,6,234],document.currentScript)</script></div>
   <p class="note" id="wallNote" hidden>Showing the math activities library.</p>
 </main>
-<button id="aluminumCloakButton" type="button" aria-label="Open Aluminum in a blank tab" title="Open Aluminum in a blank tab">↗ <span>Cloak</span></button>
 <div class="modal" id="settingsModal"><div class="modalBox">
   <div class="mhead"><h2>Settings</h2><button class="ghost" id="settingsClose">Done</button></div>
   <div id="setBody"></div>
@@ -1028,7 +976,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
   { title: "Toy Story 3.mp4", url: "https://drive.google.com/file/d/13msxxmyEco7CRBkO_Ju1SMx5KK4r4Su8/view" },
   { title: "[not found / no permission]", url: "https://drive.google.com/file/d/1Yz1KbjjTSHpfaAtuEj2brum8qjVM8Vhz/view?usp=drive_link" },
 ];
-  const defaults = {accent:"silver", dim:70, size:"m", particles:true, anim:true, featured:true, picks:true, popular:true, compact:false, largeText:false, rememberPage:true, playlistDrawer:true, autoCloak:true};
+  const defaults = {accent:"silver", dim:70, size:"m", particles:true, anim:true, featured:true, picks:true, popular:true, compact:false, largeText:false, rememberPage:true};
   const ACCENTS = {silver:["#eef1f5","#98a0a9"], blue:["#a9c0ff","#5b7cff"], purple:["#d9bcff","#9a6bff"], green:["#a8f0c8","#3fbf84"], red:["#ffbcbc","#e5484d"]};
   const SIZES = {s:["150px","160px"], m:["190px","200px"], l:["240px","250px"]};
   const SCHEMA = [
@@ -1048,87 +996,10 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     {k:"largeText", t:"toggle", l:"Larger text", d:"Make smaller labels and descriptions easier to read"},
     {h:"Navigation & tools"},
     {k:"rememberPage", t:"toggle", l:"Remember last tab", d:"Return to the same main tab when you reopen Aluminum"},
-    {k:"playlistDrawer", t:"toggle", l:"Show playlist drawer", d:"Show or hide the Spotify playlist side drawer on every tab"},
-    {h:"Privacy & tabs"},
-    {k:"autoCloak", t:"toggle", l:"Auto Cloak", d:"Try to open a blank-tab version automatically as soon as the page loads. Your browser may block automatic pop-ups."},
-    {k:"openCloakNow", t:"action", l:"Open in about:blank now", d:"Manually open Aluminum in a blank tab if your browser blocks Auto Cloak."}
   ];
   let cfg = {...defaults};
-  try {
-    const sv = localStorage.getItem("aluminum-settings");
-    if (sv) cfg = {...defaults, ...JSON.parse(sv)};
-    // Enable Auto Cloak on the first visit to this version, even if an older
-    // Aluminum settings record had autoCloak=false. After this first setup,
-    // the user's toggle choice is respected normally.
-    if (localStorage.getItem("aluminum-auto-cloak-initialized") !== "1") {
-      cfg.autoCloak = true;
-      localStorage.setItem("aluminum-auto-cloak-initialized", "1");
-      localStorage.setItem("aluminum-settings", JSON.stringify(cfg));
-    }
-  } catch(e) { cfg.autoCloak = true; }
+  try { const sv = localStorage.getItem("aluminum-settings"); if (sv) cfg = {...defaults, ...JSON.parse(sv)}; } catch(e) {}
   const saveCfg = () => { try { localStorage.setItem("aluminum-settings", JSON.stringify(cfg)); } catch(e) {} };
-
-  /* ---------- open Aluminum inside an about:blank tab ---------- */
-  const cloakButton = $("aluminumCloakButton");
-  let autoCloakTriggered = false;
-  function updateCloakButton(page) {
-    if (!cloakButton) return;
-    // Keep the floating control out of activity/game, video, and focused AI views.
-    const hiddenPage = ["games", "movies", "flexi"].includes(page) || document.body.classList.contains("ai-focus");
-    cloakButton.hidden = hiddenPage || window.self !== window.top;
-  }
-  function openCloakedSite(showBlockedMessage = true) {
-    // This must run directly inside a user gesture if the browser blocks the
-    // page-load attempt. Do not use noopener: we need to populate the blank tab.
-    const w = window.open("about:blank", "_blank");
-    if (!w) { if (showBlockedMessage) alert("Your browser blocked the blank tab. Allow pop-ups for Aluminum and try again."); return false; }
-    try {
-      w.document.title = "Aluminum";
-      w.document.documentElement.style.cssText = "height:100%;background:#08090b";
-      w.document.body.style.cssText = "margin:0;height:100vh;overflow:hidden;background:#08090b";
-      const frame = w.document.createElement("iframe");
-      frame.src = window.location.href;
-      frame.title = "Aluminum";
-      frame.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
-      frame.allowFullscreen = true;
-      frame.style.cssText = "display:block;width:100%;height:100%;border:0;background:#08090b";
-      w.document.body.appendChild(frame);
-    } catch (err) { try { w.location.href = window.location.href; } catch (_) {} }
-    // A tab opened by the user generally cannot be script-closed. Try once;
-    // if the browser refuses, replace its URL with blank so the original link
-    // is no longer left visible in the old tab.
-    try {
-      window.close();
-      setTimeout(() => { if (!window.closed) { try { window.location.replace("about:blank"); } catch (_) {} } }, 120);
-    } catch (_) { try { window.location.replace("about:blank"); } catch (_) {} }
-    return true;
-  }
-  function stopAutoCloakFallback() {
-    document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true);
-    document.removeEventListener("keydown", autoCloakOnFirstInteraction, true);
-  }
-  function autoCloakOnFirstInteraction(event) {
-    if (!cfg.autoCloak || autoCloakTriggered || window.self !== window.top) return;
-    // Ignore the settings switch/button; those controls have their own handler.
-    if (event && event.target && event.target.closest && event.target.closest("[data-manual-cloak],#settingsOpen,#settingsClose")) return;
-    autoCloakTriggered = true;
-    stopAutoCloakFallback();
-    openCloakedSite(false);
-  }
-  if (cloakButton) cloakButton.addEventListener("click", () => { autoCloakTriggered = true; stopAutoCloakFallback(); openCloakedSite(); });
-  function attemptAutoCloak() {
-    if (autoCloakTriggered || !cfg.autoCloak || window.self !== window.top) return;
-    autoCloakTriggered = true;
-    // Try at page load. If the browser blocks it, open on the very first
-    // genuine interaction rather than requiring a Settings toggle.
-    if (!openCloakedSite(false)) {
-      autoCloakTriggered = false;
-      document.addEventListener("pointerdown", autoCloakOnFirstInteraction, true);
-      document.addEventListener("keydown", autoCloakOnFirstInteraction, true);
-    }
-  }
-  if (cfg.autoCloak && window.self === window.top) attemptAutoCloak();
-
 
   function applyCfg() {
     const r = document.documentElement, ac = ACCENTS[cfg.accent] || ACCENTS.silver, sz = SIZES[cfg.size] || SIZES.m;
@@ -1138,7 +1009,6 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
     r.classList.toggle("noanim", !cfg.anim);
     r.classList.toggle("compact-ui", !!cfg.compact);
     r.classList.toggle("large-text", !!cfg.largeText);
-    r.classList.toggle("hide-playlist-drawer", !cfg.playlistDrawer);
     $("featBlock").hidden = !cfg.featured; $("picksBlock").hidden = !cfg.picks; $("popBlock").hidden = !cfg.popular;
     setParticles(cfg.particles);
   }
@@ -1149,9 +1019,8 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
       const row = document.createElement("div"); row.className = "srow";
       const lab = document.createElement("div"); lab.innerHTML = "<b></b><small></small>"; lab.firstChild.textContent = o.l; lab.lastChild.textContent = o.d;
       let ctl;
-      const set = v => { cfg[o.k] = v; saveCfg(); if (o.k === "autoCloak") { autoCloakTriggered = false; stopAutoCloakFallback(); if (v && window.self === window.top) { autoCloakTriggered = true; openCloakedSite(); } else if (!v) { stopAutoCloakFallback(); } } applyCfg(); renderSettings(); };
+      const set = v => { cfg[o.k] = v; saveCfg(); applyCfg(); renderSettings(); };
       if (o.t === "toggle") { ctl = document.createElement("button"); ctl.className = "tg" + (cfg[o.k] ? " on" : ""); ctl.setAttribute("role", "switch"); ctl.setAttribute("aria-checked", !!cfg[o.k]); ctl.onclick = () => set(!cfg[o.k]); }
-      else if (o.t === "action") { ctl = document.createElement("button"); ctl.type = "button"; ctl.textContent = "Open now ↗"; ctl.setAttribute("data-manual-cloak", "true"); ctl.style.cssText = "flex:none;padding:10px 14px;border:1px solid rgba(220,225,235,.3);border-radius:12px;background:linear-gradient(180deg,#343941,#191c21);color:#f4f6fa;font:700 12px system-ui;cursor:pointer;white-space:nowrap"; ctl.onclick = () => { autoCloakTriggered = true; document.removeEventListener("pointerdown", autoCloakOnFirstInteraction, true); openCloakedSite(); }; }
       else if (o.t === "seg") { ctl = document.createElement("div"); ctl.className = "seg"; o.opts.forEach(([v, n]) => { const b = document.createElement("button"); b.textContent = n; b.className = cfg[o.k] === v ? "on" : ""; b.onclick = () => set(v); ctl.appendChild(b); }); }
       else if (o.t === "swatch") { ctl = document.createElement("div"); ctl.className = "sw"; Object.keys(ACCENTS).forEach(v => { const b = document.createElement("button"); b.title = v; b.style.background = "linear-gradient(135deg," + ACCENTS[v][0] + "," + ACCENTS[v][1] + ")"; b.className = cfg[o.k] === v ? "on" : ""; b.onclick = () => set(v); ctl.appendChild(b); }); }
       else if (o.t === "range") { ctl = document.createElement("input"); ctl.type = "range"; ctl.min = o.min; ctl.max = o.max; ctl.value = cfg[o.k]; ctl.oninput = () => { cfg[o.k] = +ctl.value; applyCfg(); }; ctl.onchange = saveCfg; }
@@ -1161,7 +1030,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
   $("settingsOpen").onclick = () => { renderSettings(); $("settingsModal").classList.add("open"); };
   $("settingsClose").onclick = () => $("settingsModal").classList.remove("open");
   $("settingsModal").onclick = e => { if (e.target === $("settingsModal")) $("settingsModal").classList.remove("open"); };
-  $("resetSet").onclick = () => { cfg = {...defaults}; autoCloakTriggered = false; saveCfg(); applyCfg(); renderSettings(); };
+  $("resetSet").onclick = () => { cfg = {...defaults}; saveCfg(); applyCfg(); renderSettings(); };
 
   /* ---------- soft floating particles ---------- */
   const fx = $("fx"), fctx = fx.getContext("2d"), sprite = document.createElement("canvas");
@@ -1642,64 +1511,6 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
   $("suggestMovie").onclick=()=>showPage("movies");
   function launchRandomGame(){ if(games.length) play(games[Math.floor(Math.random()*games.length)]); else {showPage("games");setTimeout(()=>$("surprise").click(),500);} }
   $("homeRandom").onclick=launchRandomGame; $("suggestGame").onclick=launchRandomGame;
-  const musicStatus=$("musicStatus"),spotifySearchFrame=$("spotifySearchFrame"),spotifyPlaylistToggle=$("spotifyPlaylistToggle"),spotifyPlaylistContents=$("spotifyPlaylistContents"),spotifyPlaylistEmptyState=$("spotifyPlaylistEmptyState");
-  let pendingSpotifyEmbed="",loadedSpotifyEmbed="";
-  // The edge handle is global, not tied to the Tools page or playlist import state.
-  spotifyPlaylistToggle.hidden=false;
-  spotifyPlaylistToggle.style.setProperty("display","flex","important");
-  spotifyPlaylistToggle.style.setProperty("visibility","visible","important");
-  function setPlaylistPopup(open){
-    spotifyPlaylistToggle.hidden=false;
-    spotifyPlaylistToggle.setAttribute("aria-expanded",String(open));
-    spotifyPlaylistToggle.setAttribute("aria-label",open?"Close playlist":"Open playlist");
-    spotifyPlaylistToggle.querySelector(".spotify-arrow-image path").setAttribute("d",open?"M9 5 16 12 9 19":"M15 5 8 12l7 7");
-    spotifyPlaylistContents.hidden=!open;
-    spotifyPlaylistEmptyState.hidden=!!pendingSpotifyEmbed;
-    spotifySearchFrame.style.display=pendingSpotifyEmbed?"block":"none";
-    // Defer Spotify's heavy iframe until the user actually opens the drawer.
-    if(open&&pendingSpotifyEmbed&&loadedSpotifyEmbed!==pendingSpotifyEmbed){
-      spotifySearchFrame.src=pendingSpotifyEmbed;
-      loadedSpotifyEmbed=pendingSpotifyEmbed;
-    }
-  }
-  const spotifyVolume=$("spotifyVolume"),spotifyVolumeValue=$("spotifyVolumeValue");
-  if(spotifyVolume&&spotifyVolumeValue)spotifyVolume.addEventListener("input",()=>{spotifyVolumeValue.textContent=spotifyVolume.value+"%";});
-  spotifyPlaylistToggle.addEventListener("click",()=>setPlaylistPopup(spotifyPlaylistToggle.getAttribute("aria-expanded")!=="true"));
-  $("spotifyPlaylistClose").addEventListener("click",()=>setPlaylistPopup(false));
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&spotifyPlaylistToggle.getAttribute("aria-expanded")==="true")setPlaylistPopup(false);});
-  const spotifyPlaylistInput=$("spotifyPlaylistUrl");
-  // Use the browser's native paste path (no clipboard interception or text rewriting).
-  // Pause decorative effects while this field is active to keep input responsive.
-  spotifyPlaylistInput.addEventListener("focus",()=>{
-    document.documentElement.classList.add("playlist-input-active");
-    holdFx(true);
-  });
-  spotifyPlaylistInput.addEventListener("blur",()=>{
-    document.documentElement.classList.remove("playlist-input-active");
-    holdFx(false);
-  });
-  function spotifyPlaylistEmbedUrl(raw){
-    try {
-      const u=new URL(String(raw||"").trim());
-      if(!/(^|\.)open\.spotify\.com$/i.test(u.hostname)) return null;
-      const m=u.pathname.match(/^\/(?:intl-[a-z]{2}\/)?playlist\/([A-Za-z0-9]+)\/?$/i);
-      if(!m) return null;
-      return "https://open.spotify.com/embed/playlist/"+m[1]+"?utm_source=generator&theme=0";
-    } catch(_) { return null; }
-  }
-  $("spotifyImportPlaylist").addEventListener("click",()=>{
-    const raw=$("spotifyPlaylistUrl").value.trim();
-    const embed=spotifyPlaylistEmbedUrl(raw);
-    if(!embed){musicStatus.textContent="Paste a valid Spotify playlist link (open.spotify.com/playlist/…).";return;}
-    pendingSpotifyEmbed=embed;
-    spotifyPlaylistToggle.hidden=false;
-    spotifyPlaylistToggle.style.setProperty("display","flex","important");
-    spotifyPlaylistToggle.style.setProperty("visibility","visible","important");
-    spotifyPlaylistEmptyState.hidden=true;
-    spotifySearchFrame.style.display="block";
-    setPlaylistPopup(false);
-    musicStatus.textContent="Playlist link ready — open the silver arrow when you want to load it.";
-  });
   let calcExpr="0",calcFresh=false;const calcDisplay=$("calcDisplay");
   function paintCalc(){calcDisplay.value=calcExpr;}
   calcDisplay.removeAttribute("readonly");
@@ -1771,35 +1582,6 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 @media(max-width:600px){#tools .working-ai-tool{min-height:0;height:auto;padding:25px 23px;gap:11px;}}
 </style>
 
-
-<style id="aluminum-universal-playlist-arrow-final">
-/* Final override: keep the playlist arrow available on every Aluminum tab/section. */
-html body #spotifyPlaylistToggle.spotify-playlist-toggle{
-  position:fixed!important;display:flex!important;visibility:visible!important;opacity:1!important;
-  pointer-events:auto!important;z-index:2147483647!important;right:0!important;top:50%!important;
-  bottom:auto!important;transform:translateY(-50%)!important;
-  width:22px!important;height:66px!important;min-width:22px!important;
-  align-items:center!important;justify-content:center!important;
-}
-html body #spotifyPlaylistToggle[hidden]{display:flex!important;visibility:visible!important;opacity:1!important;}
-html body #spotifyPlaylistContents.spotify-playlist-contents{z-index:2147483646!important;}
-html body #spotifyPlaylistToggle .spotify-arrow-image{display:block!important;width:18px!important;height:26px!important;}
-@media(max-width:520px){html body #spotifyPlaylistToggle[aria-expanded="true"]{right:calc(100vw - 22px)!important;}}
-</style>
-<script id="spotify-global-drawer-relocation-fix">
-/* Keep the Spotify toggle and drawer outside tab panels. A fixed element inside #tools
-   disappears whenever another .page is active because its ancestor is display:none. */
-(function(){
-  function relocateSpotifyDrawer(){
-    var toggle=document.getElementById('spotifyPlaylistToggle');
-    var drawer=document.getElementById('spotifyPlaylistContents');
-    if(toggle && toggle.parentElement!==document.body) document.body.appendChild(toggle);
-    if(drawer && drawer.parentElement!==document.body) document.body.appendChild(drawer);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',relocateSpotifyDrawer,{once:true});
-  else relocateSpotifyDrawer();
-})();
-</script>
 
 <script>
 /* Aluminum AI: opens the always-on-top screen helper window on behalf of the AI iframe. */
