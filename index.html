@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--bg:#050505;--glass:rgba(255,255,255,.06);--line:rgba(215,220,228,.2);--muted:rgba(235,238,243,.66);--a:#eef1f5;--b:#98a0a9}
+:root{--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#050505;--glass:rgba(255,255,255,.06);--line:rgba(215,220,228,.2);--muted:rgba(235,238,243,.66);--a:#eef1f5;--b:#98a0a9}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -181,155 +181,76 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 .home-panel.full{grid-column:1/-1}.home-panel h2{font-size:20px;letter-spacing:-.025em;margin:0 0 7px}.home-sub{color:var(--muted);font-size:13px;margin:0 0 16px}
 .update-list,.suggest-list{display:grid;gap:10px}.update-item,.suggest-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid rgba(205,210,218,.15);background:rgba(255,255,255,.025);border-radius:13px}.update-dot{width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 14px var(--a);margin-top:6px;flex:0 0 auto}.update-item strong,.suggest-item strong{display:block;font-size:14px}.update-item span,.suggest-item span{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.5}
 .home-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.home-actions button,.home-actions a{font:600 13px var(--font);border:1px solid rgba(205,210,218,.3);border-radius:11px;padding:10px 13px;background:rgba(255,255,255,.055);color:#fff;text-decoration:none;cursor:pointer}.home-actions button:hover,.home-actions a:hover{border-color:var(--a);box-shadow:0 0 18px rgba(100,220,255,.12)}
-/* Floating playlist tab and side popup: available across every Aluminum page */
-.spotify-playlist-toggle{position:fixed!important;right:0;top:50%;transform:translateY(-50%);z-index:1000001;display:grid;place-items:center;width:24px;height:58px;padding:0;border:1px solid rgba(100,220,255,.62);border-right:0;border-radius:9px 0 0 9px;background:linear-gradient(180deg,#101a23,#141326);color:#72e3ff;cursor:pointer;box-shadow:0 3px 18px rgba(0,0,0,.45),0 0 12px rgba(100,220,255,.12);transition:right .24s ease,background .18s,border-color .18s}.spotify-playlist-toggle:hover{background:#1a2734;border-color:#72e3ff;color:#fff}.spotify-playlist-toggle[hidden],.spotify-playlist-contents[hidden]{display:none!important}.spotify-toggle-left{display:none!important}.spotify-playlist-arrow{display:grid;place-items:center;width:100%;height:100%;font-family:Arial,sans-serif;font-size:20px;font-weight:500;line-height:1}.spotify-playlist-toggle[aria-expanded="true"]{right:min(380px,calc(100vw - 24px));border-radius:9px 0 0 9px}.spotify-playlist-contents{position:fixed!important;right:0;top:0;bottom:0;z-index:1000000;width:min(380px,calc(100vw - 24px));max-height:100dvh;overflow:auto;padding:12px;border:1px solid rgba(100,220,255,.34);border-right:0;border-radius:14px 0 0 14px;background:rgba(8,11,17,.985);box-shadow:-14px 0 50px rgba(0,0,0,.58),-2px 0 18px rgba(100,220,255,.08);backdrop-filter:blur(18px)}.spotify-popup-head{display:none!important}.spotify-popup-close{display:none!important}.spotify-playlist-tip{display:none!important}.spotify-playlist-contents iframe{min-height:420px;height:calc(100dvh - 24px)!important;border-radius:9px!important;margin:0!important}@media(max-width:520px){.spotify-playlist-toggle{top:50%;bottom:auto;right:0;transform:translateY(-50%);width:22px;height:52px}.spotify-playlist-toggle[aria-expanded="true"]{right:min(380px,calc(100vw - 22px))}.spotify-playlist-contents{width:calc(100vw - 22px);max-height:100dvh;padding:8px}.spotify-playlist-contents iframe{height:calc(100dvh - 16px)!important;min-height:360px}}
-.music-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.home-input,.calc-display{width:100%;min-width:0;padding:12px 13px;border-radius:11px;border:1px solid rgba(205,210,218,.3);background:rgba(0,0,0,.3);color:#fff;font:14px var(--font);outline:none}.home-input:focus{border-color:var(--a)}.home-audio{width:100%;margin:15px 0 4px;accent-color:var(--a)}.music-file{font-size:12px;color:var(--muted);max-width:100%}.music-status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}
+
+@media(max-width:520px){}
+.home-input,.calc-display{width:100%;min-width:0;padding:12px 13px;border-radius:11px;border:1px solid rgba(205,210,218,.3);background:rgba(0,0,0,.3);color:#fff;font:14px var(--font);outline:none}.home-input:focus{border-color:var(--a)}
 .calc-display{text-align:right;font-size:28px;font-variant-numeric:tabular-nums;margin-bottom:10px}.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.calc-key{padding:13px 4px;border-radius:11px;border:1px solid rgba(205,210,218,.2);background:rgba(255,255,255,.055);color:#fff;font:600 15px var(--font);cursor:pointer}.calc-key:hover{border-color:var(--a);background:rgba(100,220,255,.09)}.calc-key.operator{color:var(--a)}.calc-key.equal{background:linear-gradient(135deg,var(--a),var(--b));color:#080a10;border:0}
 .calc-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.calc-heading h2{margin-bottom:4px}.calc-expand,.calc-mode{border:1px solid var(--line);background:rgba(100,220,255,.08);color:var(--a);border-radius:10px;padding:9px 12px;font:600 12px var(--font);cursor:pointer;white-space:nowrap}.calc-expand:hover,.calc-mode:hover{background:rgba(100,220,255,.16)}.calc-modebar{display:flex;justify-content:space-between;align-items:center;margin:14px 0 7px;font-size:10px;letter-spacing:1.5px;color:var(--muted)}.calc-display{width:100%;box-sizing:border-box;min-height:72px;padding:16px 14px!important;background:rgba(0,0,0,.22)!important;border:1px solid var(--line)!important;border-radius:12px!important;font-size:clamp(25px,3vw,36px)!important;color:var(--text)!important}.calculator-panel{transition:all .25s ease}.calculator-panel.scientific-open{grid-column:1/-1;box-shadow:0 0 0 1px rgba(100,220,255,.12),0 18px 55px rgba(0,0,0,.18)}.calculator-panel.scientific-open .calc-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.calculator-panel.scientific-open .calc-key{min-height:48px;font-size:14px}.calc-grid[hidden]{display:none!important}.calc-footnote{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0 0}.calc-key:active{transform:scale(.97)}@media(max-width:600px){.calculator-panel.scientific-open .calc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.calc-heading{align-items:center}.calc-expand{padding:8px 9px}}
 .report-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.report-card .report-copy{flex:1;min-width:190px}.report-card p{color:var(--muted);font-size:13px;margin:5px 0 0}.report-embed{width:100%;height:680px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:16px}.report-open{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(205,210,218,.38);border-radius:9px;padding:10px 16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,rgba(100,220,255,.10),rgba(130,90,255,.10));font-weight:650;font-size:13px;line-height:1.25;white-space:nowrap;min-height:40px;box-shadow:none;transition:border-color .18s,background .18s}.report-open:hover{border-color:rgba(100,220,255,.65);background:rgba(100,220,255,.12)}
 @media(max-width:760px){.navwrap{gap:8px}.brand{font-size:18px;margin-right:2px}.nav{padding:8px 11px;font-size:12px}.home-grid{grid-template-columns:1fr}.home-panel.full{grid-column:auto}header{gap:8px}.home-hero{padding:25px 20px}}
 
 
-.youtube-player-wrap{margin-top:12px;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:12px;background:#000}.youtube-player-wrap iframe{width:100%;height:100%;border:0}.music-searchbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.music-results{display:grid;gap:8px;margin-top:12px;max-height:440px;overflow:auto}.music-track{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:11px;align-items:center;padding:9px;border:1px solid rgba(205,210,218,.15);border-radius:12px;background:rgba(255,255,255,.025)}.music-track-art{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#17191d}.music-track-info{min-width:0;display:flex;flex-direction:column;gap:4px}.music-track-info strong,.music-track-info span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.music-track-info strong{font-size:13px}.music-track-info span{font-size:11px;color:var(--muted)}.music-track-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.music-track-actions button,.music-track-actions a{font:600 11px var(--font);color:#fff;text-decoration:none;padding:7px 9px;border-radius:8px;border:1px solid rgba(205,210,218,.2);background:rgba(255,255,255,.05);cursor:pointer}.music-track-actions .music-play{background:var(--a);color:#050607;border-color:transparent}.music-empty{font-size:12px;color:var(--muted);padding:12px 4px}.music-now{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04)}.music-now img{width:44px;height:44px;object-fit:cover;border-radius:8px}.music-now-meta{display:flex;flex-direction:column;gap:4px;min-width:0}.music-now-meta strong{font-size:12px}.music-now-meta span,.music-attribution{font-size:11px;color:var(--muted)}.music-own-audio{margin-top:14px;border-top:1px solid rgba(205,210,218,.12);padding-top:12px}.music-own-audio summary{font-size:12px;color:var(--muted);cursor:pointer}.music-own-audio .music-controls{margin-top:12px}.music-attribution{line-height:1.5;margin:12px 0 0}.music-track-actions button:focus-visible,.music-track-actions a:focus-visible{outline:2px solid var(--a);outline-offset:2px}@media(max-width:520px){.music-track{grid-template-columns:44px minmax(0,1fr)}.music-track-art{width:44px;height:44px}.music-track-actions{grid-column:2;justify-content:flex-start}.music-track-actions button,.music-track-actions a{padding:6px 8px}}
+@media(max-width:520px){}
 
 
 /* ALUMINUM MONOCHROME EDITION — brushed silver, graphite and restrained particles */
-.spotify-playlist-toggle{
-  width:18px!important;height:56px!important;right:0!important;padding:0!important;
-  border:1px solid rgba(205,211,220,.72)!important;border-right:0!important;
-  border-radius:7px 0 0 7px!important;
-  background:linear-gradient(180deg,#424750 0%,#17191e 42%,#08090b 100%)!important;
-  color:#e7eaf0!important;
-  box-shadow:inset 1px 0 0 rgba(255,255,255,.16),0 0 0 1px rgba(0,0,0,.7),-4px 0 18px rgba(0,0,0,.35)!important;
-  transition:right .26s cubic-bezier(.2,.8,.2,1),filter .18s,border-color .18s!important;
-}
-.spotify-playlist-toggle:hover{filter:brightness(1.28)!important;border-color:#fff!important;color:#fff!important}
-.spotify-playlist-arrow{font-size:17px!important;font-weight:400!important;text-shadow:0 0 9px rgba(235,240,248,.35)}
-.spotify-playlist-toggle[aria-expanded="true"]{right:min(380px,calc(100vw - 18px))!important}
-.spotify-playlist-contents{
-  isolation:isolate;overflow:hidden!important;
-  border:1px solid rgba(184,192,204,.5)!important;border-right:0!important;border-radius:13px 0 0 13px!important;
-  background:linear-gradient(145deg,rgba(28,30,35,.985),rgba(5,6,8,.99) 64%)!important;
-  box-shadow:-18px 0 55px rgba(0,0,0,.68),inset 1px 0 0 rgba(255,255,255,.08)!important;
-  backdrop-filter:blur(14px)!important;
-}
-.spotify-playlist-contents::before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.25;
-  background-image:radial-gradient(circle at 12% 18%,rgba(245,247,250,.95) 0 1px,transparent 1.8px),radial-gradient(circle at 78% 28%,rgba(180,190,205,.9) 0 1px,transparent 2px),radial-gradient(circle at 34% 67%,rgba(255,255,255,.8) 0 1px,transparent 1.7px),radial-gradient(circle at 88% 82%,rgba(195,202,214,.9) 0 1px,transparent 2px),radial-gradient(ellipse at 0% 0%,rgba(210,218,230,.10),transparent 54%);
-  animation:aluminumSilverPulse 8s ease-in-out infinite alternate;
-}
-.spotify-playlist-contents iframe{position:relative;z-index:1;border:1px solid rgba(205,211,220,.17)!important;box-shadow:0 8px 30px rgba(0,0,0,.22)}
+
+
+
+
+
+
+
 @keyframes aluminumSilverPulse{from{opacity:.13}to{opacity:.32}}
-@media(prefers-reduced-motion:reduce){.spotify-playlist-contents::before{animation:none;opacity:.2}.spotify-playlist-toggle{transition:none!important}}
-@media(max-width:520px){.spotify-playlist-toggle{width:18px!important;height:50px!important}.spotify-playlist-toggle[aria-expanded="true"]{right:min(380px,calc(100vw - 18px))!important}}
+@media(prefers-reduced-motion:reduce){}
+@media(max-width:520px){}
 
 
 /* ALUMINUM CARTOON SILVER — chunky comic-book arrow, lightweight motion */
-.spotify-playlist-toggle{
-  width:34px!important;height:76px!important;right:0!important;padding:0!important;
-  border:2px solid #e7e9ee!important;border-right:0!important;
-  border-radius:19px 0 0 19px!important;
-  background:linear-gradient(155deg,#f2f3f6 0%,#aeb4bf 19%,#4a4f59 42%,#17191e 73%,#08090b 100%)!important;
-  color:#fff!important;
-  box-shadow:inset 2px 2px 0 rgba(255,255,255,.68),inset -2px -2px 0 rgba(0,0,0,.62),-3px 4px 0 rgba(0,0,0,.72),-5px 0 18px rgba(210,218,230,.17)!important;
-  transition:width .16s ease,filter .16s ease,transform .16s ease,right .24s ease!important;
-}
-.spotify-playlist-toggle:hover{width:40px!important;filter:brightness(1.12)!important;transform:translateY(-50%) scale(1.025)!important;border-color:#fff!important}
-.spotify-playlist-toggle:active{filter:brightness(.9)!important}
-.spotify-playlist-arrow{
-  display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
-  font-family:system-ui,sans-serif!important;font-size:27px!important;font-weight:1000!important;
-  line-height:1!important;color:#f9fafc!important;
-  -webkit-text-stroke:1px #282b31;text-shadow:2px 2px 0 #111,0 0 7px rgba(255,255,255,.42)!important;
-}
-.spotify-playlist-toggle[aria-expanded="true"]{right:min(380px,calc(100vw - 34px))!important}
-.spotify-playlist-contents{
-  background:linear-gradient(150deg,rgba(42,45,52,.99),rgba(7,8,10,.995) 70%)!important;
-  border:2px solid rgba(205,211,222,.72)!important;border-right:0!important;
-  box-shadow:-12px 0 0 rgba(0,0,0,.28),-18px 0 40px rgba(0,0,0,.56),inset 2px 0 0 rgba(255,255,255,.12)!important;
-  backdrop-filter:none!important;
-}
-.spotify-playlist-contents::before{
-  opacity:.2!important;
-  background-image:radial-gradient(circle at 12% 18%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 78% 28%,#cbd0d9 0 1px,transparent 2px),radial-gradient(circle at 34% 67%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 88% 82%,#cbd0d9 0 1px,transparent 2px)!important;
-  animation:aluminumCartoonTwinkle 10s ease-in-out infinite alternate!important;
-}
+
+
+
+
+
+
+
 @keyframes aluminumCartoonTwinkle{from{opacity:.12}to{opacity:.24}}
-@media(max-width:520px){.spotify-playlist-toggle{width:30px!important;height:64px!important}.spotify-playlist-toggle:hover{width:34px!important}.spotify-playlist-toggle[aria-expanded="true"]{right:min(380px,calc(100vw - 30px))!important}}
-@media(prefers-reduced-motion:reduce){.spotify-playlist-contents::before{animation:none!important;opacity:.16!important}.spotify-playlist-toggle{transition:none!important}}
+@media(max-width:520px){}
+@media(prefers-reduced-motion:reduce){}
 
 /* ALUMINUM CARTOON POP — soft, chunky, outlined, hand-toy feel */
-.spotify-playlist-toggle{
-  width:34px!important;height:68px!important;right:0!important;padding:0!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  border:3px solid #111!important;border-right:0!important;
-  border-radius:22px 0 0 22px!important;
-  background:linear-gradient(135deg,#fafafa 0%,#c9cdd3 34%,#777d86 100%)!important;
-  color:#17191d!important;
-  box-shadow:inset 0 4px 0 rgba(255,255,255,.95),inset 0 -4px 0 rgba(30,33,38,.25),-3px 4px 0 #111,0 7px 0 rgba(0,0,0,.25)!important;
-  transition:width .16s ease,filter .16s ease,transform .16s ease!important;
-}
-.spotify-playlist-toggle:hover{width:42px!important;filter:brightness(1.08)!important;transform:translateX(-1px)!important}
-.spotify-playlist-toggle:active{transform:translate(-1px,3px)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.8),-2px 1px 0 #111!important}
-.spotify-playlist-arrow{font-family:system-ui,sans-serif!important;font-size:31px!important;line-height:1!important;font-weight:1000!important;letter-spacing:-4px!important;color:#737982!important;-webkit-text-stroke:1px #555b64;text-shadow:2px 2px 0 rgba(255,255,255,.9)!important;transform:translateX(-2px);}
-.spotify-playlist-toggle[aria-expanded="true"]{right:min(380px,calc(100vw - 34px))!important}
-.spotify-playlist-contents{
-  isolation:isolate;overflow:hidden!important;
-  border:3px solid #111!important;border-right:0!important;border-radius:28px 0 0 28px!important;
-  background:linear-gradient(145deg,#f0f1f3 0%,#b8bdc5 14%,#292c32 15%,#101114 100%)!important;
-  box-shadow:-5px 6px 0 #111,-12px 15px 0 rgba(0,0,0,.2),inset 0 4px 0 rgba(255,255,255,.8)!important;
-  backdrop-filter:none!important;
-}
-.spotify-playlist-contents::before{
-  content:"";position:absolute;inset:7px;z-index:0;pointer-events:none;opacity:.22;
-  border:2px solid rgba(255,255,255,.7);border-radius:22px;
-  background:radial-gradient(circle at 16% 17%,#fff 0 3px,transparent 4px),radial-gradient(circle at 81% 29%,#e5e7eb 0 2px,transparent 3px),radial-gradient(circle at 28% 73%,#fff 0 2px,transparent 3px),radial-gradient(circle at 88% 84%,#d1d5db 0 3px,transparent 4px);
-}
-.spotify-popup-head{position:relative;z-index:1;margin:8px 8px 10px!important;padding:12px 14px!important;border:3px solid #111!important;border-radius:18px!important;background:linear-gradient(180deg,#fff,#c9cdd3)!important;color:#17191d!important;box-shadow:inset 0 3px 0 #fff,0 3px 0 #08090b!important}
-.spotify-popup-close{border:3px solid #111!important;border-radius:50%!important;background:#f5f5f5!important;color:#111!important;font-weight:900!important;box-shadow:0 3px 0 #111!important}
-.spotify-playlist-contents iframe{position:relative;z-index:1;border:3px solid #111!important;border-radius:20px!important;box-shadow:0 4px 0 #050505!important}
-@media(prefers-reduced-motion:reduce){.spotify-playlist-toggle{transition:none!important}}
-@media(max-width:520px){.spotify-playlist-toggle{width:30px!important;height:58px!important}.spotify-playlist-toggle[aria-expanded="true"]{right:min(380px,calc(100vw - 30px))!important}}
+
+
+
+
+
+
+
+
+
+
+@media(prefers-reduced-motion:reduce){}
+@media(max-width:520px){}
 
 
 /* Final arrow contrast: near-black button, lighter gray arrow */
-.spotify-playlist-toggle{
-  background:linear-gradient(180deg,#24262b 0%,#111215 48%,#050506 100%)!important;
-  border-color:rgba(105,110,120,.95)!important;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.09),0 0 0 2px #050506,-3px 3px 0 rgba(0,0,0,.72)!important;
-}
-.spotify-playlist-arrow{color:#b8bbc2!important;-webkit-text-stroke:.35px #777b84;text-shadow:0 1px 0 #f0f1f3,0 2px 0 #555963!important;font-weight:900!important}
-.spotify-playlist-toggle:hover{background:linear-gradient(180deg,#303239 0%,#15161a 55%,#080809 100%)!important;border-color:#858a94!important}
+
+
+
 
 /* Hover grows in place — no downward movement */
-.spotify-playlist-toggle{
-  transform:scale(1)!important;
-  transform-origin:right center!important;
-  transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s ease,background .16s ease!important;
-  will-change:transform;
-}
-.spotify-playlist-toggle:hover{
-  width:34px!important;
-  transform:scale(1.16)!important;
-  filter:brightness(1.12)!important;
-}
-.spotify-playlist-toggle:active{transform:scale(1.07)!important;}
-@media(max-width:520px){.spotify-playlist-toggle:hover{width:30px!important;transform:scale(1.12)!important}}
-@media(prefers-reduced-motion:reduce){.spotify-playlist-toggle{transition:none!important;will-change:auto}}
 
-/* Performance: pause expensive decorative background motion while pasting/using the playlist URL field. */
+
+
+@media(max-width:520px){}
+@media(prefers-reduced-motion:reduce){}
+
+
 @media(prefers-reduced-motion:reduce){.bg:before{animation:none!important;will-change:auto!important}}
 
-/* Keep typing/pasting responsive in the playlist field: pause decorative motion while focused. */
-html.playlist-input-active .bg,
-html.playlist-input-active .bg::before,
-html.playlist-input-active .bg::after,
-html.playlist-input-active .bg i,
-html.playlist-input-active #fx,
-html.playlist-input-active .spotify-playlist-contents::before{
-  animation-play-state: paused !important;
-}
-html.playlist-input-active #fx{visibility:hidden!important}
+
+
+
 
 /* Calculator polish: keep the surrounding Tools layout unchanged, but give the calculator a clean, predictable hierarchy. */
 #tools .calculator-panel{display:flex;flex-direction:column;gap:12px;min-width:0;}
@@ -362,58 +283,15 @@ html.playlist-input-active #fx{visibility:hidden!important}
 
 <style id="aluminum-centered-image-arrow-fix">
 /* Crisp centered icon instead of a text glyph */
-.spotify-playlist-toggle{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;box-sizing:border-box!important;}
-.spotify-playlist-arrow{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;line-height:0!important;transform:none!important;letter-spacing:normal!important;}
-.spotify-arrow-image{display:block!important;width:20px!important;height:20px!important;flex:0 0 20px!important;overflow:visible!important;}
-.spotify-arrow-image path{fill:none!important;stroke:#c5c9d1!important;stroke-width:2.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.42))!important;transition:stroke .16s ease,filter .16s ease!important;}
-.spotify-playlist-toggle:hover .spotify-arrow-image path{stroke:#fff!important;filter:drop-shadow(0 0 3px rgba(255,255,255,.25))!important;}
-@media(prefers-reduced-motion:reduce){.spotify-arrow-image path{transition:none!important}}
+
+
+
+
+
+@media(prefers-reduced-motion:reduce){}
 </style>
 
-<style id="aluminum-clean-spotify-player">
-/* Aluminum skin around Spotify: matte black/silver, no extra card-on-card look.
-   Spotify controls the iframe's internal UI; theme=0 requests its dark embed. */
-.spotify-playlist-contents{
-  background:#090a0c!important;
-  border:1px solid #34373e!important;
-  border-right:0!important;
-  border-radius:22px 0 0 22px!important;
-  box-shadow:-4px 5px 0 rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.07)!important;
-  backdrop-filter:none!important;
-}
-.spotify-playlist-contents::before{
-  content:none!important;
-  display:none!important;
-}
-.spotify-popup-head{
-  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
-  margin:9px 9px 8px!important;padding:10px 12px!important;
-  border:1px solid #393c43!important;border-radius:12px!important;
-  background:linear-gradient(180deg,#202227,#111215)!important;color:#e2e4e8!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
-}
-.spotify-popup-close{
-  width:30px!important;height:30px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  padding:0!important;border:1px solid #555963!important;border-radius:9px!important;
-  background:#17181c!important;color:#e2e4e8!important;box-shadow:none!important;
-}
-.spotify-playlist-contents iframe{
-  display:block!important;width:100%!important;max-width:100%!important;
-  border:0!important;border-radius:12px!important;box-shadow:none!important;
-  background:#090a0c!important;margin:0!important;
-}
-@media(max-width:520px){.spotify-playlist-contents{border-radius:18px 0 0 18px!important}.spotify-popup-head{margin:7px 7px 6px!important}}
 
-/* Keep the playlist import card compact instead of stretching to the calculator height */
-.music-panel{align-self:start!important;height:fit-content!important;min-height:0!important;padding-bottom:16px!important}
-.music-panel>.home-sub{margin-bottom:10px!important}
-.music-panel .spotify-embed-wrap{margin-top:8px!important;padding:10px!important}
-.music-panel .spotify-embed-wrap>label{display:block;margin-bottom:6px!important}
-.music-panel .music-controls{gap:7px!important}
-.music-panel .home-input{padding:10px 11px!important}
-.music-panel .music-status{margin-top:6px!important;min-height:0!important;line-height:1.4!important}
-@media(max-width:760px){.music-panel{width:100%!important}}
-</style>
 
 <style>
 
@@ -445,10 +323,10 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 #tools .home-panel{min-width:0;height:100%;box-sizing:border-box;padding:clamp(17px,2vw,24px);border-radius:23px;border-color:rgba(210,220,235,.15);background:linear-gradient(155deg,rgba(29,31,36,.96),rgba(12,13,16,.98));box-shadow:0 16px 40px rgba(0,0,0,.18);}
 #tools .home-panel h2{font-size:19px;margin-bottom:7px;}
 #tools .home-panel .home-sub{line-height:1.6;}
-#tools .music-panel .spotify-embed-wrap{border-radius:15px!important;background:rgba(255,255,255,.025);}
-#tools .music-controls{display:flex;flex-direction:column;align-items:stretch;}
-#tools .music-controls .home-input{width:100%;min-width:0;box-sizing:border-box;}
-#tools .music-controls button{width:100%;min-height:42px;}
+
+
+
+
 #tools .calculator-panel{display:flex;flex-direction:column;}
 #tools .calc-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 #tools .calc-display{width:100%;box-sizing:border-box;margin:12px 0;}
@@ -461,10 +339,10 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 @media(max-width:1050px){#tools>.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#tools .working-ai-tool{max-width:none;}#tools .calculator-panel{grid-column:1/-1;}}
 @media(max-width:650px){#tools{padding:14px!important;}#tools>.home-hero{margin-bottom:16px;padding:22px 19px;border-radius:20px;}#tools>.home-grid{grid-template-columns:minmax(0,1fr);gap:14px;}#tools .working-ai-tool{aspect-ratio:auto;min-height:300px;}#tools .calculator-panel{grid-column:auto;}#tools .home-panel{padding:17px;border-radius:19px;}#tools .calc-key{min-height:42px;}}
 
-/* Keep the Spotify playlist edge-tab available throughout Aluminum, including before a playlist is imported. */
-.spotify-playlist-toggle{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;}
-.spotify-playlist-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:58vh;padding:28px 20px;text-align:center;color:#eceef2;border:1px solid #30333a;border-radius:15px;background:radial-gradient(ellipse at top,rgba(255,255,255,.06),transparent 65%),#0c0d10;}
-.spotify-playlist-empty[hidden]{display:none!important}.spotify-empty-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid #555a64;border-radius:17px;background:linear-gradient(145deg,#30343c,#111216);font-size:29px;color:#e7eaf0;box-shadow:0 8px 25px #0008}.spotify-playlist-empty strong{font-size:16px;letter-spacing:.01em}.spotify-playlist-empty p{max-width:265px;margin:0;color:#a7abb4;font-size:12px;line-height:1.7}.spotify-playlist-empty b{color:#e7eaf0}
+
+
+
+
 </style>
 
 
@@ -481,12 +359,12 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 #tools .home-panel{min-width:0;min-height:0;height:auto;box-sizing:border-box;padding:clamp(20px,2.4vw,28px);border-radius:22px;display:flex;flex-direction:column;}
 #tools .home-panel h2{font-size:20px;letter-spacing:-.025em;margin:0 0 7px;}
 #tools .home-panel .home-sub{line-height:1.65;margin:0;color:var(--muted);}
-#tools .music-panel .spotify-embed-wrap{margin-top:18px!important;padding:16px!important;border-radius:16px!important;background:rgba(255,255,255,.025);}
-#tools .music-panel label{display:block;margin-bottom:9px;}
-#tools .music-controls{display:flex;flex-direction:row;align-items:stretch;gap:9px;margin-top:9px;}
-#tools .music-controls .home-input{flex:1;width:0;min-width:0;box-sizing:border-box;height:44px;}
-#tools .music-controls button{width:auto;min-width:128px;min-height:44px;white-space:nowrap;}
-#tools .music-status{font-size:12px;line-height:1.55;}
+
+
+
+
+
+
 #tools .calculator-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(210px,.7fr) minmax(0,1.3fr);column-gap:26px;row-gap:10px;align-items:start;}
 #tools .calc-heading{grid-column:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
 #tools .calc-modebar{grid-column:1;display:flex;align-items:center;justify-content:space-between;margin-top:2px;font-size:10px;letter-spacing:.12em;color:var(--muted);}
@@ -498,7 +376,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 #tools .calc-key{min-width:0;min-height:50px;border-radius:13px;font-size:16px;}
 #tools .calc-footnote{grid-column:1/-1;margin:7px 0 0;font-size:11px;line-height:1.65;color:var(--muted);}
 @media(max-width:850px){#tools>.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}#tools .working-ai-tool{min-height:330px;}#tools .calculator-panel{grid-template-columns:minmax(0,1fr);gap:12px;}#tools .calc-heading,#tools .calc-modebar,#tools .calc-display,#tools #calcScientific,#tools #calcKeys,#tools .calc-footnote{grid-column:1;grid-row:auto;}#tools #calcScientific,#tools #calcKeys{grid-template-columns:repeat(4,minmax(0,1fr));}}
-@media(max-width:600px){#tools{padding:14px!important;}#tools>.home-hero{padding:22px 20px;margin-bottom:14px;border-radius:19px;}#tools>.home-grid{grid-template-columns:minmax(0,1fr);gap:13px;}#tools .working-ai-tool{min-height:280px;padding:24px;}#tools .home-panel{padding:18px;border-radius:19px;}#tools .music-controls{flex-direction:column;}#tools .music-controls .home-input{width:100%;flex:auto;}#tools .music-controls button{width:100%;}#tools .calc-key{min-height:45px;}}
+@media(max-width:600px){#tools{padding:14px!important;}#tools>.home-hero{padding:22px 20px;margin-bottom:14px;border-radius:19px;}#tools>.home-grid{grid-template-columns:minmax(0,1fr);gap:13px;}#tools .working-ai-tool{min-height:280px;padding:24px;}#tools .home-panel{padding:18px;border-radius:19px;}#tools .calc-key{min-height:45px;}}
 </style>
 
 <style>
@@ -512,10 +390,10 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 #tools .working-ai-tool>strong{display:block;max-width:100%;font-size:clamp(25px,2.5vw,34px);line-height:1.15;overflow-wrap:anywhere;}
 #tools .working-ai-description{display:block;max-width:42ch;line-height:1.7;overflow-wrap:anywhere;}
 #tools .working-ai-launch{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;box-sizing:border-box;margin-top:3px;}
-#tools>.home-grid>.music-panel{grid-column:2;grid-row:1 / span 2;width:100%;min-width:0;max-width:100%;height:100%;box-sizing:border-box;align-self:stretch;overflow:hidden;}
+
 #tools>.home-grid>.calculator-panel{grid-column:1;grid-row:2;width:100%;min-width:0;max-width:100%;height:auto;box-sizing:border-box;align-self:start;overflow:hidden;}
-#tools .home-panel,#tools .calculator-panel,#tools .music-panel{min-width:0;max-width:100%;box-sizing:border-box;}
-#tools .music-panel .spotify-embed-wrap,#tools .music-panel iframe{max-width:100%;box-sizing:border-box;}
+
+
 #tools .calc-heading{min-width:0;flex-wrap:wrap;}
 #tools .calc-heading>div{min-width:0;flex:1 1 180px;}
 #tools .calc-display{max-width:100%;}
@@ -523,9 +401,9 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 #tools .calc-key{min-width:0;max-width:100%;overflow:hidden;}
 @media(max-width:850px){
  #tools>.home-grid{grid-template-columns:minmax(0,1fr);gap:15px;}
- #tools>.home-grid>.working-ai-tool,#tools>.home-grid>.music-panel,#tools>.home-grid>.calculator-panel{grid-column:1;grid-row:auto;width:100%;height:auto;}
+ 
  #tools>.home-grid>.working-ai-tool{min-height:310px;padding:26px;}
- #tools>.home-grid>.music-panel{grid-row:auto;}
+ 
  #tools>.home-grid>.calculator-panel{grid-row:auto;}
 }
 @media(max-width:520px){
@@ -547,7 +425,7 @@ body.ai-focus{overflow:hidden}body.ai-focus main{overflow:visible!important;over
 <div class="bg"><i class="o1"></i><i class="o2"></i><i class="o3"></i><div class="dimmer"></div></div>
 <canvas id="fx"></canvas>
 <header>
-  <div class="navwrap"><a class="brand" href="#home" id="brandHome">Aluminum</a><nav><button class="nav active" data-page="home">Home</button><button class="nav" data-page="games">Math Activities</button><button class="nav" data-page="movies">Math Videos</button><button class="nav" data-page="tools">Tools</button></nav></div>
+  <div class="navwrap"><a class="brand" href="#home" id="brandHome">Aluminum</a><nav><button class="nav active" data-page="home">Home</button><button class="nav" data-page="games">Activities</button><button class="nav" data-page="movies">Math Videos</button><button class="nav" data-page="tools">Tools</button></nav></div>
   <button class="settings" id="settingsOpen">Settings</button>
 </header>
 <main>
@@ -1643,26 +1521,26 @@ window.addEventListener("message", async (e) => {
 </html>
 
 <style id="tools-balanced-ai-calculator-layout">
-/* Balanced Tools layout: compact AI card above calculator, playlist beside them. */
+
 #tools>.home-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto auto;align-items:stretch;gap:18px;}
 #tools .working-ai-tool{grid-column:1;grid-row:1;min-height:215px;height:auto;padding:24px;gap:10px;justify-content:center;}
 #tools .working-ai-tool>strong{font-size:clamp(25px,2.4vw,32px);}
 #tools .working-ai-description{max-width:40ch;line-height:1.55;margin:0;}
 #tools .working-ai-launch{margin-top:3px;}
-#tools .music-panel{grid-column:2;grid-row:1 / span 2;align-self:stretch;}
+
 #tools .calculator-panel{grid-column:1;grid-row:2;align-self:stretch;margin:0;}
-@media(max-width:1050px){#tools>.home-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:15px;}#tools .working-ai-tool{grid-column:1;grid-row:1;min-height:205px;padding:22px;}#tools .music-panel{grid-column:2;grid-row:1 / span 2;}#tools .calculator-panel{grid-column:1;grid-row:2;}}
-@media(max-width:600px){#tools>.home-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:14px;}#tools .working-ai-tool{grid-column:1;grid-row:auto;min-height:190px;padding:22px;}#tools .music-panel{grid-column:1;grid-row:auto;}#tools .calculator-panel{grid-column:1;grid-row:auto;}}
+@media(max-width:1050px){#tools>.home-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:15px;}#tools .working-ai-tool{grid-column:1;grid-row:1;min-height:205px;padding:22px;}#tools .calculator-panel{grid-column:1;grid-row:2;}}
+@media(max-width:600px){#tools>.home-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:14px;}#tools .working-ai-tool{grid-column:1;grid-row:auto;min-height:190px;padding:22px;}#tools .calculator-panel{grid-column:1;grid-row:auto;}}
 </style>
 
 <style id="tools-final-balanced-layout">
-/* Final balance: keep the calculator full-sized, shorten only the AI card, and let both left cards fit beside the playlist. */
+
 #tools>.home-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto auto;align-items:stretch;gap:18px;}
 #tools .working-ai-tool{grid-column:1;grid-row:1;min-height:0;height:220px;padding:24px;gap:9px;justify-content:center;}
 #tools .working-ai-tool>strong{font-size:clamp(25px,2.4vw,32px);line-height:1.08;}
 #tools .working-ai-description{max-width:40ch;line-height:1.5;margin:0;}
 #tools .working-ai-launch{margin-top:3px;}
-#tools .music-panel{grid-column:2;grid-row:1 / span 2;align-self:stretch;}
+
 #tools .calculator-panel{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-self:stretch;margin:0;gap:0;}
 #tools .calculator-panel .calc-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
 #tools .calculator-panel .calc-modebar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
@@ -1671,6 +1549,6 @@ window.addEventListener("message", async (e) => {
 #tools .calculator-panel #calcScientific[hidden],#tools .calculator-panel #calcKeys[hidden]{display:none!important;}
 #tools .calculator-panel .calc-key{min-width:0;min-height:50px;border-radius:13px;font-size:16px;}
 #tools .calculator-panel .calc-footnote{margin:12px 0 0;line-height:1.65;font-size:11px;}
-@media(max-width:1050px){#tools>.home-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:15px;}#tools .working-ai-tool{grid-column:1;grid-row:1;height:205px;padding:22px;}#tools .music-panel{grid-column:2;grid-row:1 / span 2;}#tools .calculator-panel{grid-column:1;grid-row:2;}}
-@media(max-width:600px){#tools>.home-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:14px;}#tools .working-ai-tool{grid-column:1;grid-row:auto;height:auto;min-height:190px;padding:22px;}#tools .music-panel{grid-column:1;grid-row:auto;}#tools .calculator-panel{grid-column:1;grid-row:auto;}#tools .calculator-panel .calc-key{min-height:45px;}}
+@media(max-width:1050px){#tools>.home-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:15px;}#tools .working-ai-tool{grid-column:1;grid-row:1;height:205px;padding:22px;}#tools .calculator-panel{grid-column:1;grid-row:2;}}
+@media(max-width:600px){#tools>.home-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:14px;}#tools .working-ai-tool{grid-column:1;grid-row:auto;height:auto;min-height:190px;padding:22px;}#tools .calculator-panel{grid-column:1;grid-row:auto;}#tools .calculator-panel .calc-key{min-height:45px;}}
 </style>
